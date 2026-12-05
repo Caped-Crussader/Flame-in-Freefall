@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import type { Status } from '../types';
+import { IconAlert, IconBan, IconCircleDash, IconClose, IconDiamond, IconHelp } from './Icons';
 
 interface Props {
   status: Status;
@@ -7,28 +9,28 @@ interface Props {
   warnings?: string[];
 }
 
-/** Each state has an icon, a text label and its own border style, so meaning never depends on colour. */
-const STATUS_UI: Record<Exclude<Status, 'answered'>, { icon: string; label: string; cls: string; hint: string }> = {
+/** Each state has a geometric icon, a text label and its own border style, so meaning never depends on colour. */
+const STATUS_UI: Record<Exclude<Status, 'answered'>, { icon: ReactNode; label: string; cls: string; hint: string }> = {
   insufficient_evidence: {
-    icon: '◌',
+    icon: <IconCircleDash size={15} />,
     label: 'Insufficient evidence',
     cls: 'b-insufficient',
     hint: 'The dataset does not contain enough matching rows to answer reliably.',
   },
   out_of_scope: {
-    icon: '⊘',
+    icon: <IconBan size={15} />,
     label: 'Out of scope',
     cls: 'b-scope',
     hint: 'This question is outside what the experiment dataset covers.',
   },
   clarification_needed: {
-    icon: '?',
+    icon: <IconHelp size={15} />,
     label: 'Clarification needed',
     cls: 'b-clarify',
     hint: 'Please rephrase or add detail (fuel, oxygen level, pressure, family).',
   },
   error: {
-    icon: '✕',
+    icon: <IconClose size={15} />,
     label: 'Error',
     cls: 'b-error',
     hint: 'The pipeline could not produce an answer.',
@@ -60,7 +62,7 @@ export function LimitationsBanner({ status, limitations, modeledIncluded, warnin
         <section className="banner b-modeled" role="note" aria-label="Modeled data included" data-testid="modeled-banner">
           <h3>
             <span aria-hidden="true" className="ico">
-              ◈
+              <IconDiamond size={15} />
             </span>{' '}
             Modeled data included
           </h3>
@@ -71,7 +73,7 @@ export function LimitationsBanner({ status, limitations, modeledIncluded, warnin
         <section className="banner b-limits" aria-label="Limitations and data quality" data-testid="limitations">
           <h3>
             <span aria-hidden="true" className="ico">
-              ⚠
+              <IconAlert size={15} />
             </span>{' '}
             Limitations and data quality
           </h3>
@@ -86,7 +88,7 @@ export function LimitationsBanner({ status, limitations, modeledIncluded, warnin
         <section className="banner b-limits" aria-label="Warnings" data-testid="warnings">
           <h3>
             <span aria-hidden="true" className="ico">
-              ⚠
+              <IconAlert size={15} />
             </span>{' '}
             Warnings
           </h3>

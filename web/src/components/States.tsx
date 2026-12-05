@@ -1,4 +1,5 @@
 import type { ApiError } from '../types';
+import { IconClose } from './Icons';
 
 export function Loading({ message = 'Searching the dataset…' }: { message?: string }) {
   return (
@@ -28,7 +29,7 @@ export function ErrorState({ error, onRetry, title = 'Could not complete the req
     <div className="card state err b-error banner" role="alert">
       <p>
         <span aria-hidden="true" className="ico">
-          ✕
+          <IconClose size={15} />
         </span>{' '}
         <b>{title}</b>
       </p>

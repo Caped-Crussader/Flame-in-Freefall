@@ -1,0 +1,192 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 600 800;
+      src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/inter-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 400;
+      src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 600;
+      src: url("assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F2EFE9;
+      color: #141518;
+      font-family: "Inter", sans-serif;
+      padding: 80px 96px;
+    }
+    .s4-layer {
+      position: absolute;
+      inset: 80px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s4-kicker {
+      font: 600 28px "IBM Plex Mono", monospace;
+      color: #1B4D9B;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+    }
+    .s4-h2 {
+      font: 800 68px "Archivo", sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #141518;
+      max-width: 1200px;
+    }
+    .s4-sub {
+      font: 500 32px "Inter", sans-serif;
+      color: #484E59;
+      margin-top: 20px;
+    }
+    .s4-chips {
+      display: flex;
+      gap: 24px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+    .s4-chip {
+      background: #F8F6F1;
+      border: 2px solid #141518;
+      border-radius: 4px;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 440px;
+    }
+    .s4-chip-id {
+      font: 600 30px "IBM Plex Mono", monospace;
+      color: #1B4D9B;
+    }
+    .s4-chip-meta {
+      font: 500 28px "Inter", sans-serif;
+      color: #141518;
+    }
+    #s4-outro {
+      align-items: center;
+      text-align: center;
+    }
+    .s4-mark-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+    .s4-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #1B4D9B;
+      opacity: 0.4;
+    }
+    .s4-core {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #DC3B19;
+    }
+    .s4-logo {
+      font: 800 132px "Archivo", sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      color: #141518;
+    }
+    .s4-tagline {
+      font: 800 44px "Archivo", sans-serif;
+      letter-spacing: 0.04em;
+      color: #B52D0E;
+      margin-top: 18px;
+    }
+    .s4-foot {
+      font: 600 28px "IBM Plex Mono", monospace;
+      color: #484E59;
+      margin-top: 28px;
+      letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4" data-width="1920" data-height="1080">
+    <div id="s4-wrap" class="clip" data-start="0" data-duration="7.4" style="position:absolute;inset:0;">
+      <div id="s4-proof" class="s4-layer">
+        <div class="s4-kicker">ASK IGNIS · EPISTEMIC GUARDRAILS</div>
+        <h2 class="s4-h2">Engineered to refuse before it fabricates</h2>
+        <p class="s4-sub">52 modeled partial-g rows quarantined by default. Zero silent coercion.</p>
+        <div class="s4-chips">
+          <div id="s4-c1" class="s4-chip">
+            <span class="s4-chip-id">[BASS-B1] · SQL ROW</span>
+            <span class="s4-chip-meta">Cotton-Fiberglass · 0g Measured</span>
+          </div>
+          <div id="s4-c2" class="s4-chip">
+            <span class="s4-chip-id">[SOFIE-001] · PSI DOSSIER</span>
+            <span class="s4-chip-meta">PMAA Solid Growth · ISS CIR</span>
+          </div>
+          <div id="s4-c3" class="s4-chip">
+            <span class="s4-chip-id">[SAFFIRE-01] · NTRS</span>
+            <span class="s4-chip-meta">SIBAL Spacecraft-Scale Rig</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4-outro" class="s4-layer" data-hold="true">
+        <div class="s4-mark-wrap" aria-hidden="true">
+          <div id="s4-ring" class="s4-ring"></div>
+          <div class="s4-core"></div>
+        </div>
+        <div id="s4-logo" class="s4-logo">IGNIS</div>
+        <div id="s4-tag" class="s4-tagline">FLAME IN FREEFALL</div>
+        <div id="s4-foot" class="s4-foot">2026 NASA SPACE APPS CHALLENGE · 892 NASA/JAXA TESTS</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const RMS_OUTRO = [0.418, 0.316, 0.489, 0.429, 0.194, 0.29, 0.495, 0.408, 0.491, 0.358, 0.436, 0.414, 0.187, 0.243, 0.124, 0.304, 0.466, 0.377, 0.506];
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s4-proof", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-c1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0.35);
+      tl.fromTo("#s4-c2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0.65);
+      tl.fromTo("#s4-c3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0.95);
+      tl.to("#s4-proof", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 2.7);
+
+      // Final lockup lands cleanly on strong cue 19.66s global (3.06s local)
+      tl.fromTo("#s4-outro", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power4.out" }, 2.95);
+      tl.fromTo("#s4-logo", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.38, ease: "expo.out" }, 3.06); // beat-locked: 19.66s
+      tl.fromTo("#s4-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 3.24);
+      tl.fromTo("#s4-foot", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 3.45);
+
+      RMS_OUTRO.forEach(function (rms, idx) {
+        const t = 3.1 + idx * 0.23;
+        if (t > 7.2) return;
+        tl.to("#s4-ring", { scale: 1 + rms * 0.14, opacity: 0.32 + rms * 0.5, duration: 0.22, ease: "sine.inOut" }, t);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-4"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

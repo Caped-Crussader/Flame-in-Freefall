@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getInsightsRanking, type InsightsPayload } from '../api/client';
+import { IconAlert, IconChart, IconDocument, IconFlame, IconScale, IconSearch } from '../components/Icons';
 
 type Tab = 'findings' | 'incidents' | 'families' | 'compare' | 'psi';
 
@@ -36,41 +37,34 @@ function InvestigationCompareCard({
 }) {
   if (!inv) {
     return (
-      <article className="nx-card">
-        <span className="nx-tag">{label}</span>
+      <article className="nx-card" style={{ marginBottom: 0 }}>
+        <span className="tag d">{label}</span>
         <p className="k">No investigation selected.</p>
       </article>
     );
   }
   const totalRuns = matchedFamilies.reduce((acc, f) => acc + f.experiments_count, 0);
-  const maxO2 = matchedFamilies.length
-    ? Math.max(...matchedFamilies.map((f) => f.max_oxygen_pct))
-    : null;
-  const minP = matchedFamilies.length
-    ? Math.min(...matchedFamilies.map((f) => f.min_pressure_kpa))
-    : null;
+  const maxO2 = matchedFamilies.length ? Math.max(...matchedFamilies.map((f) => f.max_oxygen_pct)) : null;
+  const minP = matchedFamilies.length ? Math.min(...matchedFamilies.map((f) => f.min_pressure_kpa)) : null;
   const avgSustained = matchedFamilies.length
     ? matchedFamilies.reduce((acc, f) => acc + f.sustained_burn_rate_pct, 0) / matchedFamilies.length
     : null;
 
   return (
-    <article className="nx-card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <article className="nx-card" style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
-        <span className="nx-tag">
+        <span className="tag d">
           {label} · {inv.accession} {inv.acronym ? `· ${inv.acronym}` : ''}
         </span>
-        <h3 style={{ fontSize: '1.15rem', marginTop: 4 }}>{inv.title}</h3>
+        <h3 style={{ fontSize: '1.1rem', marginTop: 6 }}>{inv.title}</h3>
       </div>
 
       <div
+        className="nx-bay"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
           gap: 10,
-          padding: 12,
-          borderRadius: 12,
-          background: 'rgba(6, 10, 22, 0.58)',
-          border: '1px solid rgba(56, 189, 248, 0.2)',
         }}
       >
         <div>
@@ -97,19 +91,13 @@ function InvestigationCompareCard({
         <div className="nx-card-num" style={{ marginBottom: 6 }}>
           Experimental Objectives
         </div>
-        <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--ink)' }}>
+        <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--ink)', margin: 0 }}>
           {inv.objectives || 'Objectives recorded in NASA PSI metadata.'}
         </p>
       </div>
 
       {matchedFamilies.length > 0 && (
-        <div
-          style={{
-            marginTop: 'auto',
-            paddingTop: 12,
-            borderTop: '1px solid rgba(255,255,255,0.08)',
-          }}
-        >
+        <div style={{ marginTop: 'auto', paddingTop: 12, borderTop: '1px solid var(--line)' }}>
           <div className="nx-card-num" style={{ marginBottom: 8 }}>
             Matched Empirical Data ({totalRuns} Indexed Tests)
           </div>
@@ -199,78 +187,81 @@ export function Insights() {
 
   return (
     <main className="nx-page" id="main">
-      <header className="nx-head nx-rise">
-        <p className="nx-eyebrow">Mission Fire-Safety Synthesis · Live NASA PSI Repository</p>
-        <h1 className="sm">Ranked Fire-Safety Insights & Case Studies</h1>
+      <header className="nx-head">
+        <h1 className="sm">Ranked Fire-Safety Insights &amp; Case Studies</h1>
         <p className="nx-lead">
-          Synthesized criticality rankings across 30 dataset families, historical spacecraft fire emergencies mapped to
-          empirical flight tests, side-by-side PSI investigation objectives, and live CSV tables.
+          Mission fire-safety synthesis across 30 NASA/JAXA dataset families, historical spacecraft emergencies
+          mapped to flight tests, side-by-side PSI objectives, and live CSV tables.
         </p>
       </header>
 
-      <div className="nx-actions" style={{ marginBottom: 24 }}>
+      <div className="nx-actions" style={{ marginBottom: 24 }} role="group" aria-label="Physics Lab views">
         <button
           type="button"
+          aria-pressed={tab === 'findings'}
           className={'nx-btn ' + (tab === 'findings' ? '' : 'ghost')}
           onClick={() => setTab('findings')}
         >
-          🏆 Top 5 Ranked Findings
+          <IconFlame size={15} />
+          <span>Top 5 Ranked Findings</span>
         </button>
         <button
           type="button"
+          aria-pressed={tab === 'incidents'}
           className={'nx-btn ' + (tab === 'incidents' ? '' : 'ghost')}
           onClick={() => setTab('incidents')}
         >
-          🚀 Historical Spacecraft Incidents (4)
+          <IconAlert size={15} />
+          <span>Historical Spacecraft Incidents (4)</span>
         </button>
         <button
           type="button"
+          aria-pressed={tab === 'families'}
           className={'nx-btn ' + (tab === 'families' ? '' : 'ghost')}
           onClick={() => setTab('families')}
         >
-          📈 Family Criticality Ranking (30)
+          <IconChart size={15} />
+          <span>Family Criticality Ranking (30)</span>
         </button>
         <button
           type="button"
+          aria-pressed={tab === 'compare'}
           className={'nx-btn ' + (tab === 'compare' ? '' : 'ghost')}
           onClick={() => setTab('compare')}
         >
-          🔬 Investigation Objectives & Comparator ({psiInvestigations.length || 24})
+          <IconScale size={15} />
+          <span>Investigation Objectives &amp; Comparator ({psiInvestigations.length || 24})</span>
         </button>
         <button
           type="button"
+          aria-pressed={tab === 'psi'}
           className={'nx-btn ' + (tab === 'psi' ? '' : 'ghost')}
           onClick={() => setTab('psi')}
         >
-          🛰️ Live NASA PSI Tables & Dossiers
+          <IconDocument size={15} />
+          <span>Live NASA PSI Tables &amp; Dossiers</span>
         </button>
       </div>
 
       {tab === 'findings' && (
-        <div className="nx-grid" style={{ gap: 18 }}>
+        <div className="nx-grid" style={{ gap: 16 }}>
           {findings.map((f) => (
-            <article className="nx-card" key={f.rank}>
+            <article className="nx-card" key={f.rank} style={{ marginBottom: 0 }}>
               <div className="row between" style={{ marginBottom: 8 }}>
-                <span className="nx-tag">
+                <span className="tag i">
                   #{f.rank} · {f.severity}
                 </span>
-                <span className="mono" style={{ color: '#fdba74', fontWeight: 700 }}>
+                <span className="mono" style={{ color: 'var(--accent)', fontWeight: 700, fontSize: 13 }}>
                   Criticality Score: {f.score} / 100
                 </span>
               </div>
-              <h3 style={{ fontSize: '1.22rem', marginBottom: 10 }}>{f.title}</h3>
-              <p style={{ marginBottom: 12 }}>{f.summary}</p>
-              <div
-                style={{
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  background: 'rgba(252, 61, 33, 0.12)',
-                  borderLeft: '3px solid #fc3d21',
-                  marginBottom: 12,
-                }}
-              >
-                <strong style={{ color: '#fff' }}>Actionable Spacecraft Design & Crew Recommendation: </strong>
-                <span style={{ color: '#e2e8f0' }}>{f.actionable_recommendation}</span>
+              <h3 style={{ fontSize: '1.15rem', marginBottom: 8 }}>{f.title}</h3>
+              <p className="k" style={{ color: 'var(--ink)', margin: '0 0 12px', lineHeight: 1.55 }}>
+                {f.summary}
+              </p>
+              <div className="nx-callout alert" style={{ marginBottom: 12 }}>
+                <strong>Actionable Spacecraft Design &amp; Crew Recommendation: </strong>
+                <span>{f.actionable_recommendation}</span>
               </div>
               <div className="row">
                 <span className="k">Dataset Families:</span>
@@ -294,24 +285,23 @@ export function Insights() {
       )}
 
       {tab === 'incidents' && (
-        <div className="nx-grid" style={{ gap: 18 }}>
+        <div className="nx-grid" style={{ gap: 16 }}>
           {incidents.map((inc) => (
-            <article className="nx-card" key={inc.incident_id}>
+            <article className="nx-card" key={inc.incident_id} style={{ marginBottom: 0 }}>
               <div className="row between" style={{ marginBottom: 10 }}>
                 <div>
-                  <span className="nx-tag">
+                  <span className="tag i">
                     {inc.severity} · {inc.date}
                   </span>
-                  <h3 style={{ fontSize: '1.25rem' }}>{inc.name}</h3>
+                  <h3 style={{ fontSize: '1.2rem', marginTop: 4 }}>{inc.name}</h3>
                 </div>
                 <a
                   href={inc.official_nasa_url}
                   target="_blank"
                   rel="noreferrer"
                   className="nx-btn ghost"
-                  style={{ padding: '8px 16px', fontSize: 13 }}
                 >
-                  🔗 Official NASA Reference ↗
+                  Official NASA Reference ↗
                 </a>
               </div>
 
@@ -334,25 +324,17 @@ export function Insights() {
                 </div>
               </div>
 
-              <p style={{ marginBottom: 8 }}>
-                <strong style={{ color: '#fff' }}>Ignition Source & Fuel Geometry: </strong>
-                {inc.ignition_source_and_fuel}
+              <p style={{ margin: '0 0 8px' }}>
+                <strong>Ignition Source &amp; Fuel Geometry: </strong>
+                <span className="k" style={{ color: 'var(--ink)' }}>{inc.ignition_source_and_fuel}</span>
               </p>
-              <p style={{ marginBottom: 12 }}>
-                <strong style={{ color: '#fff' }}>Incident Progression: </strong>
-                {inc.what_happened}
+              <p style={{ margin: '0 0 12px' }}>
+                <strong>Incident Progression: </strong>
+                <span className="k" style={{ color: 'var(--ink)' }}>{inc.what_happened}</span>
               </p>
-              <div
-                style={{
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  background: 'rgba(54, 217, 255, 0.10)',
-                  borderLeft: '3px solid #36d9ff',
-                  marginBottom: 12,
-                }}
-              >
-                <strong style={{ color: '#fff' }}>Microgravity Physics & Dataset Insight: </strong>
-                <span style={{ color: '#e2e8f0' }}>{inc.microgravity_physics_insight}</span>
+              <div className="nx-callout info" style={{ marginBottom: 12 }}>
+                <strong>Microgravity Physics &amp; Dataset Insight: </strong>
+                <span>{inc.microgravity_physics_insight}</span>
               </div>
               <div className="row">
                 <span className="k">Matched Families:</span>
@@ -377,7 +359,7 @@ export function Insights() {
 
       {tab === 'families' && (
         <section className="nx-card">
-          <h3>30 Dataset Families Ranked by Spacecraft Fire-Safety Criticality</h3>
+          <h3 style={{ marginBottom: 6 }}>30 Dataset Families Ranked by Spacecraft Fire-Safety Criticality</h3>
           <p className="k" style={{ marginBottom: 18 }}>
             Weighted index combining sustained flammability fraction, high-O₂ exploration atmosphere coverage, reduced
             pressure testing, and sample volume.
@@ -395,7 +377,7 @@ export function Insights() {
               <div className="nx-track">
                 <div
                   className={'nx-fill' + (f.criticality_score >= 55 ? ' hot' : '')}
-                  style={{ width: `${Math.min(100, f.criticality_score)}%` }}
+                  style={{ transform: `scaleX(${Math.max(0, Math.min(1, f.criticality_score / 100))})` }}
                 />
               </div>
             </div>
@@ -404,12 +386,12 @@ export function Insights() {
       )}
 
       {tab === 'compare' && (
-        <div className="nx-grid" style={{ gap: 22 }}>
-          <section className="nx-card">
+        <div className="nx-grid" style={{ gap: 20 }}>
+          <section className="nx-card" style={{ marginBottom: 0 }}>
             <div className="row between" style={{ marginBottom: 14 }}>
               <div>
-                <h3 style={{ margin: 0 }}>⚖️ Side-by-Side PSI Investigation Comparator</h3>
-                <p className="k" style={{ marginTop: 4 }}>
+                <h3 style={{ margin: 0 }}>Side-by-Side PSI Investigation Comparator</h3>
+                <p className="k" style={{ marginTop: 4, marginBottom: 0 }}>
                   Compare experimental objectives, shared modular hardware (CIR / MDCA / MSG Flow Duct), flight
                   platforms, and empirical combustion regimes across NASA PSI studies.
                 </p>
@@ -417,32 +399,16 @@ export function Insights() {
             </div>
 
             <div className="nx-actions" style={{ marginBottom: 16 }}>
-              <button
-                type="button"
-                className="nx-btn ghost"
-                onClick={() => applyComparePair('PSI-102', 'PSI-47')}
-              >
+              <button type="button" className="nx-btn ghost" onClick={() => applyComparePair('PSI-102', 'PSI-47')}>
                 Smoke vs. Dust: SAME (PSI-102) vs. DAFT (PSI-47)
               </button>
-              <button
-                type="button"
-                className="nx-btn ghost"
-                onClick={() => applyComparePair('PSI-20', 'PSI-26')}
-              >
+              <button type="button" className="nx-btn ghost" onClick={() => applyComparePair('PSI-20', 'PSI-26')}>
                 CIR Gas vs. MSG Solids: ACME-BRE (PSI-20) vs. BASS-II (PSI-26)
               </button>
-              <button
-                type="button"
-                className="nx-btn ghost"
-                onClick={() => applyComparePair('PSI-39', 'PSI-98')}
-              >
+              <button type="button" className="nx-btn ghost" onClick={() => applyComparePair('PSI-39', 'PSI-98')}>
                 MDCA Droplets vs. Cygnus: FLEX (PSI-39) vs. Saffire (PSI-98)
               </button>
-              <button
-                type="button"
-                className="nx-btn ghost"
-                onClick={() => applyComparePair('PSI-23', 'PSI-22')}
-              >
+              <button type="button" className="nx-btn ghost" onClick={() => applyComparePair('PSI-23', 'PSI-22')}>
                 85% O₂ Cool Flames vs. Ion Drift: CFI-G (PSI-23) vs. E-FIELD (PSI-22)
               </button>
             </div>
@@ -452,17 +418,7 @@ export function Insights() {
                 <label className="lbl-strong" htmlFor="cmp-inv-a">
                   Investigation A
                 </label>
-                <select
-                  id="cmp-inv-a"
-                  value={invA?.accession ?? ''}
-                  onChange={(e) => setAccA(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
-                  }}
-                >
+                <select id="cmp-inv-a" value={invA?.accession ?? ''} onChange={(e) => setAccA(e.target.value)}>
                   {psiInvestigations.map((p) => (
                     <option key={p.accession} value={p.accession}>
                       {p.accession} {p.acronym ? `(${p.acronym})` : ''} — {p.title}
@@ -475,17 +431,7 @@ export function Insights() {
                 <label className="lbl-strong" htmlFor="cmp-inv-b">
                   Investigation B
                 </label>
-                <select
-                  id="cmp-inv-b"
-                  value={invB?.accession ?? ''}
-                  onChange={(e) => setAccB(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
-                  }}
-                >
+                <select id="cmp-inv-b" value={invB?.accession ?? ''} onChange={(e) => setAccB(e.target.value)}>
                   {psiInvestigations.map((p) => (
                     <option key={p.accession} value={p.accession}>
                       {p.accession} {p.acronym ? `(${p.acronym})` : ''} — {p.title}
@@ -509,49 +455,45 @@ export function Insights() {
             </div>
           </section>
 
-          <section className="nx-card">
+          <section className="nx-card" style={{ marginBottom: 0 }}>
             <div className="row between" style={{ marginBottom: 14, gap: 12 }}>
               <div>
                 <h3 style={{ margin: 0 }}>
-                  📚 All NASA PSI Combustion Investigation Objectives ({filteredInvestigations.length})
+                  All NASA PSI Combustion Investigation Objectives ({filteredInvestigations.length})
                 </h3>
-                <p className="k" style={{ marginTop: 4 }}>
+                <p className="k" style={{ marginTop: 4, marginBottom: 0 }}>
                   Click any investigation card to load it into Comparator Slot A or B.
                 </p>
               </div>
-              <input
-                type="text"
-                aria-label="Filter PSI investigations"
-                value={invSearch}
-                onChange={(e) => setInvSearch(e.target.value)}
-                placeholder="Filter by acronym, CIR, MDCA, MSG, objectives..."
-                style={{
-                  minWidth: 260,
-                  padding: '9px 12px',
-                  borderRadius: 10,
-                  background: 'rgba(6, 10, 22, 0.78)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                }}
-              />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 260 }}>
+                <IconSearch size={16} />
+                <input
+                  type="text"
+                  aria-label="Filter PSI investigations"
+                  value={invSearch}
+                  onChange={(e) => setInvSearch(e.target.value)}
+                  placeholder="Filter by acronym, CIR, MDCA, MSG..."
+                />
+              </div>
             </div>
 
             <div className="nx-grid three">
               {filteredInvestigations.map((p) => (
                 <article
                   key={p.accession}
-                  className="nx-card"
-                  style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 10 }}
+                  className="nx-bay"
+                  style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
                 >
                   <div className="row between">
-                    <span className="nx-tag" style={{ marginBottom: 0 }}>
+                    <span className="tag d" style={{ margin: 0 }}>
                       {p.accession} {p.acronym ? `· ${p.acronym}` : ''}
                     </span>
                     <span className="k mono" style={{ fontSize: 11 }}>
                       {p.hardware || p.platform || 'ISS'}
                     </span>
                   </div>
-                  <h4 style={{ margin: 0, fontSize: 15, lineHeight: 1.35 }}>{p.title}</h4>
-                  <p style={{ fontSize: 13, lineHeight: 1.55 }}>
+                  <h4 style={{ margin: 0, fontSize: 14.5, lineHeight: 1.35 }}>{p.title}</h4>
+                  <p className="k" style={{ fontSize: 13, lineHeight: 1.55, margin: 0 }}>
                     {p.objectives
                       ? p.objectives.length > 260
                         ? `${p.objectives.slice(0, 260)}…`
@@ -559,20 +501,10 @@ export function Insights() {
                       : 'No objective abstract provided in PSI metadata.'}
                   </p>
                   <div className="row" style={{ marginTop: 'auto', paddingTop: 6 }}>
-                    <button
-                      type="button"
-                      className="ib"
-                      style={{ fontSize: 12 }}
-                      onClick={() => setAccA(p.accession)}
-                    >
+                    <button type="button" className="ib" onClick={() => setAccA(p.accession)}>
                       Set Slot A
                     </button>
-                    <button
-                      type="button"
-                      className="ib"
-                      style={{ fontSize: 12 }}
-                      onClick={() => setAccB(p.accession)}
-                    >
+                    <button type="button" className="ib" onClick={() => setAccB(p.accession)}>
                       Set Slot B
                     </button>
                   </div>
@@ -586,22 +518,19 @@ export function Insights() {
       {tab === 'psi' && (
         <div className="nx-grid" style={{ gap: 20 }}>
           {psiTables.length > 0 && (
-            <section className="nx-card">
+            <section className="nx-card" style={{ marginBottom: 0 }}>
               <div className="row between" style={{ marginBottom: 14 }}>
                 <div>
-                  <h3>🧪 Downloaded Live NASA PSI Experimental CSV Tables</h3>
-                  <p className="k">
+                  <h3 style={{ margin: 0 }}>Downloaded Live NASA PSI Experimental CSV Tables</h3>
+                  <p className="k" style={{ margin: '4px 0 0' }}>
                     Fetched from <code>https://psi.nasa.gov/geode-py/ws</code> with verified TLS intermediate bundle
                   </p>
                 </div>
                 <select
+                  aria-label="Select PSI CSV table"
                   value={tableIdx}
                   onChange={(e) => setTableIdx(Number(e.target.value))}
-                  style={{
-                    padding: '9px 14px',
-                    borderRadius: 10,
-                    border: '1px solid rgba(56, 189, 248, 0.35)',
-                  }}
+                  style={{ maxWidth: 420 }}
                 >
                   {psiTables.map((t, idx) => (
                     <option key={t.file_name} value={idx}>
@@ -638,22 +567,22 @@ export function Insights() {
 
           <div className="nx-grid three">
             {dossiers.map((d) => (
-              <article className="nx-card" key={d.accession}>
-                <span className="nx-tag">
+              <article className="nx-card" key={d.accession} style={{ marginBottom: 0 }}>
+                <span className="tag d">
                   {d.accession} · {d.acronym}
                 </span>
-                <h3>{d.title}</h3>
-                <p className="k" style={{ margin: '8px 0' }}>
+                <h3 style={{ margin: '8px 0 6px' }}>{d.title}</h3>
+                <p className="k" style={{ margin: '0 0 8px' }}>
                   DOI: <span className="mono">{d.doi || 'N/A'}</span> · Hardware: {d.hardware || 'CIR / MSG'} · Papers:{' '}
                   <strong>{d.publications_count}</strong> · Repo Files: <strong>{d.repo_files_count}</strong>
                 </p>
                 {d.investigators.length > 0 && (
-                  <p style={{ fontSize: 13, marginBottom: 10 }}>
-                    <strong style={{ color: '#fff' }}>Investigators:</strong> {d.investigators.join(', ')}
+                  <p style={{ fontSize: 13, margin: '0 0 8px' }}>
+                    <strong>Investigators:</strong> {d.investigators.join(', ')}
                   </p>
                 )}
                 {d.top_publications.slice(0, 2).map((p) => (
-                  <p key={p.title} style={{ fontSize: 12, marginTop: 6, color: '#cbd5e1' }}>
+                  <p key={p.title} className="k" style={{ fontSize: 12, margin: '4px 0 0' }}>
                     • <em>{p.title}</em> ({p.authors})
                   </p>
                 ))}

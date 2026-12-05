@@ -82,12 +82,14 @@ export function Explorer({ meta }: { meta: Meta | null }) {
   const [search, setSearch] = useState<string>('');
   const [rows, setRows] = useState<EvidenceRow[]>([]);
   const [total, setTotal] = useState<number>(0);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loadedKey, setLoadedKey] = useState<string>('');
   const [selected, setSelected] = useState<EvidenceRow | null>(null);
+
+  const queryKey = `${family}|${includeModeled}`;
+  const loading = loadedKey !== queryKey;
 
   useEffect(() => {
     const ctl = new AbortController();
-    setLoading(true);
     getExperiments(
       {
         dataset_family: family,
@@ -99,9 +101,11 @@ export function Explorer({ meta }: { meta: Meta | null }) {
       .then((res) => {
         setRows(res.items);
         setTotal(res.total);
-        setLoading(false);
+        setLoadedKey(`${family}|${includeModeled}`);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        if (!ctl.signal.aborted) setLoadedKey(`${family}|${includeModeled}`);
+      });
     return () => ctl.abort();
   }, [family, includeModeled]);
 
@@ -126,16 +130,15 @@ export function Explorer({ meta }: { meta: Meta | null }) {
 
   return (
     <main className="nx-page" id="main">
-      <header className="nx-head nx-rise">
-        <p className="nx-eyebrow">892 Validated Records · 44 Provenance Columns</p>
-        <h1 className="sm">Experiment & Provenance Explorer</h1>
+      <header className="nx-head">
+        <h1 className="sm">Experiment &amp; Provenance Explorer</h1>
         <p className="nx-lead">
-          Filter across 30 NASA/JAXA microgravity combustion dataset families, inspect fixed vs. varied parameters
-          within each investigation, and click any record to open its 44-column provenance dossier.
+          Filter across 30 NASA/JAXA microgravity combustion dataset families (892 validated records × 44 SI columns),
+          inspect fixed vs. varied parameters, and open any row&apos;s full provenance drawer.
         </p>
       </header>
 
-      <section className="nx-card" style={{ marginBottom: 20 }}>
+      <section className="nx-card">
         <div
           style={{
             display: 'grid',
@@ -152,12 +155,6 @@ export function Explorer({ meta }: { meta: Meta | null }) {
               id="exp-family"
               value={family}
               onChange={(e) => setFamily(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: 10,
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-              }}
             >
               {families.map((f) => (
                 <option key={f} value={f}>
@@ -177,43 +174,36 @@ export function Explorer({ meta }: { meta: Meta | null }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="e.g. BASS-B1, cool flame, PMMA, Heptane..."
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                borderRadius: 10,
-                background: 'rgba(11, 16, 38, 0.85)',
-                border: '1px solid rgba(106, 168, 255, 0.3)',
-              }}
             />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 8 }}>
             <input
               id="exp-modeled"
               type="checkbox"
               checked={includeModeled}
               onChange={(e) => setIncludeModeled(e.target.checked)}
-              style={{ width: 18, height: 18 }}
+              style={{ width: 18, height: 18, accentColor: 'var(--cobalt)' }}
             />
-            <label htmlFor="exp-modeled" style={{ cursor: 'pointer', fontSize: 14 }}>
+            <label htmlFor="exp-modeled" style={{ cursor: 'pointer', fontSize: 13.5 }}>
               Include 52 Modeled Partial-g Rows (<code>is_modeled=True</code>)
             </label>
           </div>
         </div>
 
-        <div className="row between" style={{ marginTop: 16 }}>
+        <div className="row between" style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
           <span className="k">
             Showing <strong className="mono">{filtered.length}</strong> rows (of{' '}
             <strong className="mono">{total}</strong> matching server filter)
           </span>
-          <span className="k">Click any Experiment ID to open full 44-column provenance drawer</span>
+          <span className="k">Select any Experiment ID to open full 44-column provenance drawer</span>
         </div>
       </section>
 
       {!loading && filtered.length > 0 && (
         <section
           className="nx-card"
-          style={{ marginBottom: 20, padding: '16px 20px' }}
+          style={{ padding: '16px 20px' }}
           aria-label="Investigation variable matrix"
         >
           <div className="row between" style={{ marginBottom: 12 }}>
@@ -222,7 +212,7 @@ export function Explorer({ meta }: { meta: Meta | null }) {
                 ? 'CORPUS-WIDE PARAMETER & MEASUREMENT SUMMARY'
                 : `${family.toUpperCase()} — FIXED VS. VARIED EXPERIMENTAL VARIABLES`}
             </div>
-            <span className="k mono" style={{ fontSize: 11 }}>
+            <span className="k mono" style={{ fontSize: 11.5 }}>
               {filtered.length} runs analyzed
             </span>
           </div>
@@ -236,7 +226,7 @@ export function Explorer({ meta }: { meta: Meta | null }) {
           >
             <div>
               <div className="k" style={{ fontSize: 12, marginBottom: 6 }}>
-                <strong style={{ color: 'var(--electric-cyan)' }}>Fixed / Controlled</strong> (Same across visible runs)
+                <strong style={{ color: 'var(--cobalt)' }}>Fixed / Controlled</strong> (Same across visible runs)
               </div>
               {varSummary.fixed.length > 0 ? (
                 <div className="row">
@@ -255,7 +245,7 @@ export function Explorer({ meta }: { meta: Meta | null }) {
 
             <div>
               <div className="k" style={{ fontSize: 12, marginBottom: 6 }}>
-                <strong style={{ color: 'var(--solar-orange)' }}>Varied Test Conditions</strong> (Swept across runs)
+                <strong style={{ color: 'var(--accent)' }}>Varied Test Conditions</strong> (Swept across runs)
               </div>
               {varSummary.varied.length > 0 ? (
                 <div className="row">
@@ -301,11 +291,11 @@ export function Explorer({ meta }: { meta: Meta | null }) {
                   <th>Experiment ID</th>
                   <th>Family</th>
                   <th>Fuel / Specimen</th>
-                  <th>O₂ (%)</th>
-                  <th>Pressure (kPa)</th>
-                  <th>Airflow (cm/s)</th>
-                  <th>Burn Rate (mm/s)</th>
-                  <th>Temp (K)</th>
+                  <th className="num">O₂ (%)</th>
+                  <th className="num">Pressure (kPa)</th>
+                  <th className="num">Airflow (cm/s)</th>
+                  <th className="num">Burn Rate (mm/s)</th>
+                  <th className="num">Temp (K)</th>
                   <th>Outcome</th>
                   <th>Gravity</th>
                   <th>Flags</th>
@@ -336,19 +326,19 @@ export function Explorer({ meta }: { meta: Meta | null }) {
                       <td>
                         <Val v={r.fuel_material} />
                       </td>
-                      <td>
+                      <td className="num">
                         <Val v={r.oxygen_pct} />
                       </td>
-                      <td>
+                      <td className="num">
                         <Val v={r.pressure_kpa} />
                       </td>
-                      <td>
+                      <td className="num">
                         <Val v={r.raw.airflow_velocity_cms as number | null} />
                       </td>
-                      <td>
+                      <td className="num">
                         <Val v={r.raw.burning_rate_mms as number | null} />
                       </td>
-                      <td>
+                      <td className="num">
                         <Val v={r.raw.flame_temp_k as number | null} />
                       </td>
                       <td>

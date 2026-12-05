@@ -1,23 +1,43 @@
-import { useEffect, useId, useRef } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { EvidenceRow } from '../types';
+import { IconClose, IconFlag } from './Icons';
 import { Val } from './Val';
 
 const FOCUSABLE = 'a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 export function DetailDrawer({ row, onClose }: { row: EvidenceRow; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | null>(null);
+  const [closing, setClosing] = useState(false);
   const titleId = useId();
+
+  const handleClose = useCallback(() => {
+    if (closing) return;
+    const reduced =
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      onClose();
+      return;
+    }
+    setClosing(true);
+    timerRef.current = window.setTimeout(onClose, 160);
+  }, [closing, onClose]);
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     ref.current?.querySelector<HTMLElement>('button')?.focus();
-    return () => opener?.focus?.();
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      opener?.focus?.();
+    };
   }, []);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
-      onClose();
+      handleClose();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -37,10 +57,15 @@ export function DetailDrawer({ row, onClose }: { row: EvidenceRow; onClose: () =
   const safeUrl = row.source_url && /^https?:\/\//i.test(row.source_url) ? row.source_url : null;
 
   return (
-    <div className="scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className="scrim"
+      data-closing={closing ? 'true' : undefined}
+      onMouseDown={(e) => e.target === e.currentTarget && handleClose()}
+    >
       <div
         ref={ref}
         className="drawer"
+        data-closing={closing ? 'true' : undefined}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -50,8 +75,9 @@ export function DetailDrawer({ row, onClose }: { row: EvidenceRow; onClose: () =
           <h2 id={titleId} className="mono">
             {row.experiment_id}
           </h2>
-          <button type="button" className="ib" onClick={onClose} aria-label="Close details">
-            ✕ Close
+          <button type="button" className="ib" onClick={handleClose} aria-label="Close details">
+            <IconClose size={13} />
+            <span>Close</span>
           </button>
         </div>
 
@@ -83,7 +109,8 @@ export function DetailDrawer({ row, onClose }: { row: EvidenceRow; onClose: () =
           <p>
             {row.flags.map((f) => (
               <span key={f} className="tag flag">
-                <span aria-hidden="true">⚑</span> {f}
+                <IconFlag size={12} />
+                <span>{f}</span>
               </span>
             ))}
           </p>

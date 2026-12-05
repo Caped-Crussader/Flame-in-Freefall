@@ -1,0 +1,247 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      font-style: normal;
+      font-weight: 600 800;
+      src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 400 700;
+      src: url("assets/fonts/inter-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 400;
+      src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-style: normal;
+      font-weight: 600;
+      src: url("assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F2EFE9;
+      color: #141518;
+      font-family: "Inter", sans-serif;
+      padding: 76px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #141518;
+      padding-bottom: 22px;
+    }
+    .s2-kicker {
+      font: 600 28px "IBM Plex Mono", monospace;
+      color: #1B4D9B;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .s2-h2 {
+      font: 800 56px "Archivo", sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: #141518;
+    }
+    .s2-badge {
+      font: 600 28px "IBM Plex Mono", monospace;
+      color: #141518;
+      border: 2px solid #141518;
+      background: #F8F6F1;
+      padding: 10px 18px;
+      border-radius: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s2-body {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 44px;
+      flex: 1;
+      margin-top: 38px;
+    }
+    .s2-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .s2-kpi {
+      background: #F8F6F1;
+      border: 2px solid #141518;
+      border-radius: 4px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-kpi.accent {
+      background: #141518;
+      color: #F2EFE9;
+    }
+    .s2-kpi-val {
+      font: 800 84px "Archivo", sans-serif;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-kpi-lbl {
+      font: 600 29px "IBM Plex Mono", monospace;
+      color: #484E59;
+      margin-top: 14px;
+    }
+    .s2-kpi.accent .s2-kpi-lbl {
+      color: #D7D2C8;
+    }
+    .s2-trace-card {
+      background: #F8F6F1;
+      border: 2px solid #141518;
+      border-radius: 4px;
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-trace-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 600 28px "IBM Plex Mono", monospace;
+      color: #141518;
+      border-bottom: 1.5px solid rgba(20, 21, 24, 0.22);
+      padding-bottom: 16px;
+    }
+    .s2-legend {
+      display: flex;
+      gap: 28px;
+      font: 600 28px "IBM Plex Mono", monospace;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2" data-width="1920" data-height="1080">
+    <div id="s2-wrap" class="clip" data-start="0" data-duration="6.65" style="display:flex;flex-direction:column;height:100%;">
+      <header id="s2-head" class="s2-head">
+        <div>
+          <div class="s2-kicker">INDEXED ARCHIVE · SQL + BGE/BM25 HYBRID</div>
+          <h2 class="s2-h2">892 NASA &amp; JAXA combustion tests in one bench</h2>
+        </div>
+        <div class="s2-badge">BASS-II · SOFIE · SAFFIRE I–VI</div>
+      </header>
+
+      <div class="s2-body">
+        <div class="s2-kpis">
+          <article id="s2-kpi-1" class="s2-kpi">
+            <div class="s2-kpi-val">892</div>
+            <div class="s2-kpi-lbl">Standardized PSI Tests</div>
+          </article>
+          <article id="s2-kpi-2" class="s2-kpi">
+            <div class="s2-kpi-val">840</div>
+            <div class="s2-kpi-lbl">Measured Flight &amp; Drop</div>
+          </article>
+          <article id="s2-kpi-3" class="s2-kpi">
+            <div class="s2-kpi-val">30</div>
+            <div class="s2-kpi-lbl">NASA / JAXA Campaigns</div>
+          </article>
+          <article id="s2-kpi-4" class="s2-kpi accent">
+            <div class="s2-kpi-val" style="color: #FF7857;">65 / 65</div>
+            <div class="s2-kpi-lbl">Golden Benchmark Pass</div>
+          </article>
+        </div>
+
+        <aside id="s2-trace" class="s2-trace-card">
+          <div class="s2-trace-head">
+            <span style="white-space:nowrap;">MOC ENVELOPE (30–110 KPA)</span>
+            <span style="color: #B52D0E; white-space:nowrap;">SIBAL Δ −3.3% O₂</span>
+          </div>
+
+          <svg viewBox="0 0 760 410" width="100%" height="410" style="display:block;">
+            <line x1="64" y1="36" x2="64" y2="340" stroke="#141518" stroke-width="2" />
+            <line x1="64" y1="340" x2="720" y2="340" stroke="#141518" stroke-width="2" />
+            <line x1="64" y1="150" x2="720" y2="150" stroke="rgba(20,21,24,0.16)" stroke-width="1.5" />
+            <line x1="64" y1="245" x2="720" y2="245" stroke="rgba(20,21,24,0.16)" stroke-width="1.5" />
+
+            <polyline
+              id="s2-line-1g"
+              fill="none"
+              stroke="#1B4D9B"
+              stroke-width="6"
+              stroke-dasharray="720"
+              stroke-dashoffset="720"
+              points="76,105 260,128 480,158 708,182"
+            />
+            <polyline
+              id="s2-line-0g"
+              fill="none"
+              stroke="#DC3B19"
+              stroke-width="7"
+              stroke-dasharray="720"
+              stroke-dashoffset="720"
+              points="76,184 260,212 480,248 708,274"
+            />
+
+            <g id="s2-pin">
+              <line x1="260" y1="128" x2="260" y2="212" stroke="#141518" stroke-width="2.5" />
+              <circle cx="260" cy="128" r="10" fill="#1B4D9B" />
+              <circle cx="260" cy="212" r="11" fill="#DC3B19" />
+              <text x="282" y="106" fill="#1B4D9B" font-size="28" font-weight="600" font-family="IBM Plex Mono, monospace">
+                1g: 25.8% O₂
+              </text>
+              <text x="282" y="284" fill="#B52D0E" font-size="28" font-weight="600" font-family="IBM Plex Mono, monospace">
+                0g: 22.5% O₂ (56.5 kPa)
+              </text>
+            </g>
+
+            <text x="64" y="388" fill="#484E59" font-size="28" font-family="IBM Plex Mono, monospace">30 kPa</text>
+            <text x="615" y="388" fill="#484E59" font-size="28" font-family="IBM Plex Mono, monospace">110 kPa</text>
+          </svg>
+
+          <div class="s2-legend">
+            <span style="color: #1B4D9B;">— 1g Earth Buoyant</span>
+            <span style="color: #B52D0E;">— 0g Microgravity</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s2-wrap", { opacity: 0, x: 36 }, { opacity: 1, x: 0, duration: 0.38, ease: "expo.out" }, 0);
+      tl.fromTo("#s2-trace", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.25);
+
+      // Continuous MOC polyline traces peaking cleanly before callout holds >= 2s
+      tl.fromTo("#s2-line-1g", { strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, 0.45);
+      tl.fromTo("#s2-line-0g", { strokeDashoffset: 720 }, { strokeDashoffset: 0, duration: 2.0, ease: "power2.inOut" }, 0.7);
+
+      // 56.5 kPa MOC callout locks in at 3.1s local so it holds > 3.0s clearly readable
+      tl.fromTo("#s2-pin", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 3.1);
+
+      // Beat-grid KPI arrivals (scene-2 starts at 3.35s global; beat-grid: 4.91s, 6.00s, 7.09s, 8.19s global)
+      tl.fromTo("#s2-kpi-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 1.56); // beat-grid: 4.91s
+      tl.fromTo("#s2-kpi-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 2.65); // beat-grid: 6.00s
+      tl.fromTo("#s2-kpi-3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 3.74); // beat-grid: 7.09s
+      tl.fromTo("#s2-kpi-4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 4.84); // beat-grid: 8.19s
+
+      // Strong cue 8.74s global (5.39s local): final benchmark pass highlight pulse
+      tl.fromTo("#s2-kpi-4", { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 5.39); // beat-locked: 8.74s
+
+      tl.to("#s2-wrap", { opacity: 0, x: -42, duration: 0.25, ease: "power3.in" }, 6.36);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-2"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

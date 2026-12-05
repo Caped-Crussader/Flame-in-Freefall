@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import App from './App';
 import { getMeta } from './api/client';
-import { FlameBackground } from './components/FlameBackground';
 import type { Meta } from './types';
 import { Dashboard } from './pages/Dashboard';
 import { Explorer } from './pages/Explorer';
@@ -38,13 +37,14 @@ export default function Root() {
 
   return (
     <>
-      <FlameBackground />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <SiteNav route={route} />
       {route === 'ask' ? (
         <App />
       ) : (
         <>
-          <div className="nx-bg" aria-hidden="true" style={{ opacity: 0.45 }} />
           {route === 'home' && <Home meta={meta} />}
           {route === 'explorer' && <Explorer meta={meta} />}
           {route === 'insights' && <Insights />}

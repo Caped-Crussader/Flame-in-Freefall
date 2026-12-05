@@ -4,6 +4,7 @@ import { AnswerPanel } from './components/AnswerPanel';
 import { DatasetFooter } from './components/DatasetFooter';
 import { DetailDrawer } from './components/DetailDrawer';
 import { EvidenceTable } from './components/EvidenceTable';
+import { IconChart, IconDocument } from './components/Icons';
 import { LimitationsBanner } from './components/LimitationsBanner';
 import { ModeledToggle } from './components/ModeledToggle';
 import { PlanPanel } from './components/PlanPanel';
@@ -36,7 +37,6 @@ export default function App() {
   const last = useRef<string | null>(null);
   const abort = useRef<AbortController | null>(null);
 
-  // Benchmark scorecard state
   const [scorecard, setScorecard] = useState<EvaluationScorecard | null>(null);
   const [evalLoading, setEvalLoading] = useState(false);
   const [evalError, setEvalError] = useState<string | null>(null);
@@ -143,48 +143,43 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
       <main id="main" className="main">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: 12,
-            marginBottom: 16,
-          }}
-        >
-          <div>
-            <p className="nx-eyebrow" style={{ margin: 0 }}>
-              BGE-small-en-v1.5 (384-d Neural) + BM25 Lexical + RRF + Deterministic SQL
-            </p>
-            <h1 style={{ margin: '4px 0 0', fontSize: 26 }}>Ask IGNIS & Golden Benchmark</h1>
+        <header className="nx-head">
+          <div className="row between" style={{ gap: 16 }}>
+            <div>
+              <h1>Ask IGNIS &amp; Golden Benchmark</h1>
+              <p className="nx-lead">
+                Deterministic SQLite queries paired with BAAI/bge-small-en-v1.5 + BM25 RRF retrieval across 892
+                experiments and 31 NASA PSI &amp; NTRS dossiers.
+              </p>
+            </div>
+            <div className="nx-actions" role="group" aria-label="Query workbench views">
+              <button
+                type="button"
+                aria-pressed={activeTab === 'qa'}
+                className={activeTab === 'qa' ? 'nx-btn' : 'nx-btn ghost'}
+                onClick={() => setActiveTab('qa')}
+              >
+                <IconDocument size={15} />
+                <span>Grounded Q&amp;A</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={activeTab === 'benchmark'}
+                className={activeTab === 'benchmark' ? 'nx-btn' : 'nx-btn ghost'}
+                onClick={() => setActiveTab('benchmark')}
+              >
+                <IconChart size={15} />
+                <span>
+                  65-Question Benchmark{' '}
+                  {scorecard
+                    ? `(${scorecard.overall_passed}/${scorecard.overall_evaluated} · ${(scorecard.overall_pass_rate * 100).toFixed(0)}%)`
+                    : ''}
+                </span>
+              </button>
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button
-              type="button"
-              className={activeTab === 'qa' ? 'nx-btn' : 'nx-btn ghost'}
-              onClick={() => setActiveTab('qa')}
-              style={{ cursor: 'pointer', padding: '8px 16px', fontSize: 13 }}
-            >
-              💬 Grounded Q&A
-            </button>
-            <button
-              type="button"
-              className={activeTab === 'benchmark' ? 'nx-btn' : 'nx-btn ghost'}
-              onClick={() => setActiveTab('benchmark')}
-              style={{ cursor: 'pointer', padding: '8px 16px', fontSize: 13 }}
-            >
-              📊 65-Question Benchmark{' '}
-              {scorecard
-                ? `(${scorecard.overall_passed}/${scorecard.overall_evaluated} · ${(scorecard.overall_pass_rate * 100).toFixed(0)}%)`
-                : ''}
-            </button>
-          </div>
-        </div>
+        </header>
 
         {activeTab === 'qa' ? (
           <>
@@ -231,15 +226,15 @@ export default function App() {
                   <EvidenceTable rows={result.evidence} highlight={highlight} onOpen={setOpen} />
                   {result.literature && result.literature.length > 0 && (
                     <section className="card" aria-label="Grounded NASA Literature and PSI Dossiers">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                        <h2 style={{ margin: 0 }}>📚 Grounded NASA PSI Dossiers & NTRS Literature Context</h2>
-                        <span className="tag mono">
+                      <div className="row between" style={{ marginBottom: 6 }}>
+                        <h2 style={{ margin: 0 }}>Grounded NASA PSI Dossiers &amp; NTRS Literature Context</h2>
+                        <span className="tag d mono">
                           Multi-Doc Hybrid RAG ({result.literature.length} Passages)
                         </span>
                       </div>
-                      <p className="k" style={{ marginTop: 4, marginBottom: 12 }}>
+                      <p className="k" style={{ marginTop: 4, marginBottom: 14 }}>
                         Retrieved in parallel from 24 official NASA Physical Sciences Informatics (PSI) investigation
-                        dossiers and 7 curated NASA Technical Reports Server (NTRS) & Researcher&apos;s Guide documents.
+                        dossiers and 7 curated NASA Technical Reports Server (NTRS) &amp; Researcher&apos;s Guide documents.
                       </p>
                       <div
                         style={{
@@ -251,9 +246,8 @@ export default function App() {
                         {result.literature.map((lit) => (
                           <article
                             key={lit.doc_id}
-                            className="nx-card"
+                            className="nx-bay"
                             style={{
-                              padding: 14,
                               display: 'flex',
                               flexDirection: 'column',
                               justifyContent: 'space-between',
@@ -261,31 +255,22 @@ export default function App() {
                             }}
                           >
                             <div>
-                              <div
-                                style={{
-                                  display: 'flex',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  gap: 6,
-                                  marginBottom: 6,
-                                }}
-                              >
-                                <span className="tag mono" style={{ color: '#fb923c' }}>
+                              <div className="row between" style={{ marginBottom: 6 }}>
+                                <span className="tag i mono">
                                   {lit.accession ?? lit.doc_id}
                                   {lit.acronym ? ` · ${lit.acronym}` : ''}
                                 </span>
-                                <span className="k mono" style={{ fontSize: 11 }}>
+                                <span className="k mono" style={{ fontSize: 11.5 }}>
                                   RRF {lit.score.toFixed(3)}
                                 </span>
                               </div>
-                              <h3 style={{ fontSize: 14, margin: '0 0 6px', lineHeight: 1.35 }}>
+                              <h3 style={{ fontSize: 14.5, margin: '0 0 6px', lineHeight: 1.35 }}>
                                 {lit.url ? (
                                   <a
                                     href={lit.url}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="link-btn"
-                                    style={{ fontWeight: 700 }}
                                   >
                                     {lit.title} ↗
                                   </a>
@@ -293,15 +278,7 @@ export default function App() {
                                   lit.title
                                 )}
                               </h3>
-                              <p
-                                className="k"
-                                style={{
-                                  margin: 0,
-                                  fontSize: 12.5,
-                                  lineHeight: 1.45,
-                                  color: '#cbd5e1',
-                                }}
-                              >
+                              <p className="k" style={{ margin: 0, lineHeight: 1.5, color: 'var(--ink)' }}>
                                 {lit.snippet}
                               </p>
                             </div>
@@ -309,17 +286,16 @@ export default function App() {
                               style={{
                                 display: 'flex',
                                 flexWrap: 'wrap',
-                                gap: 6,
+                                gap: 4,
                                 marginTop: 6,
-                                paddingTop: 6,
-                                borderTop: '1px solid rgba(255,255,255,0.07)',
-                                fontSize: 11,
+                                paddingTop: 8,
+                                borderTop: '1px solid var(--line)',
                               }}
                             >
                               {lit.platform && <span className="tag">{lit.platform}</span>}
                               {lit.doi && <span className="tag mono">DOI: {lit.doi}</span>}
                               {lit.related_families.slice(0, 3).map((fam) => (
-                                <span key={fam} className="tag mono" style={{ color: '#38bdf8' }}>
+                                <span key={fam} className="tag d mono">
                                   {fam}
                                 </span>
                               ))}
@@ -355,17 +331,8 @@ export default function App() {
             )}
           </>
         ) : (
-          <section className="card" style={{ padding: 22 }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 12,
-                marginBottom: 18,
-              }}
-            >
+          <section className="card">
+            <div className="row between" style={{ marginBottom: 16 }}>
               <div>
                 <h2 style={{ margin: 0 }}>65-Question Golden Evaluation Benchmark</h2>
                 <p className="k" style={{ margin: '4px 0 0' }}>
@@ -379,90 +346,83 @@ export default function App() {
                 className="nx-btn"
                 disabled={evalLoading}
                 onClick={handleRunLiveEval}
-                style={{ cursor: 'pointer', padding: '9px 18px', fontSize: 13 }}
               >
-                {evalLoading ? 'Running 65 Questions…' : '▶ Run Live 65-Question Evaluation'}
+                {evalLoading ? 'Running 65 Questions…' : 'Run Live 65-Question Evaluation'}
               </button>
             </div>
 
-            {evalError && <p style={{ color: '#f85149' }}>Evaluation error: {evalError}</p>}
+            {evalError && (
+              <p className="banner b-error" role="alert">
+                Evaluation error: {evalError}
+              </p>
+            )}
 
             {scorecard && (
               <>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-                    gap: 14,
-                    marginBottom: 22,
-                  }}
-                >
-                  <div className="nx-card" style={{ padding: 16 }}>
-                    <span className="k">Overall Pass Rate</span>
-                    <div style={{ fontSize: 28, fontWeight: 800, color: '#3fb950', marginTop: 4 }}>
+                <div className="nx-stats" style={{ marginBottom: 20 }}>
+                  <div className="nx-stat">
+                    <b style={{ color: 'var(--ok)' }}>
                       {(scorecard.overall_pass_rate * 100).toFixed(1)}%
-                    </div>
-                    <div className="k">
+                    </b>
+                    <span>
                       {scorecard.overall_passed} / {scorecard.overall_evaluated} Golden Questions Passed
-                    </div>
+                    </span>
                   </div>
-                  <div className="nx-card" style={{ padding: 16 }}>
-                    <span className="k">Hybrid RRF Recall@10</span>
-                    <div style={{ fontSize: 28, fontWeight: 800, color: '#38bdf8', marginTop: 4 }}>
+                  <div className="nx-stat">
+                    <b style={{ color: 'var(--cobalt)' }}>
                       {(scorecard.qualitative_recall_at_10 * 100).toFixed(1)}%
-                    </div>
-                    <div className="k">BGE-small-en-v1.5 + BM25 RRF</div>
+                    </b>
+                    <span>Hybrid RRF Recall@10 (BGE + BM25)</span>
                   </div>
-                  <div className="nx-card" style={{ padding: 16 }}>
-                    <span className="k">Planner Mode</span>
-                    <div style={{ fontSize: 20, fontWeight: 700, color: '#fb923c', marginTop: 6 }}>
-                      {scorecard.planner_mode}
-                    </div>
-                    <div className="k">Timestamp: {scorecard.evaluated_at.slice(0, 19)} UTC</div>
+                  <div className="nx-stat">
+                    <b className="small">{scorecard.planner_mode}</b>
+                    <span>Planner Mode · {scorecard.evaluated_at.slice(0, 19)} UTC</span>
                   </div>
                 </div>
 
-                <h3 style={{ fontSize: 15, marginBottom: 10 }}>Accuracy by Benchmark Category</h3>
+                <h3 style={{ marginBottom: 10 }}>Accuracy by Benchmark Category</h3>
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
                     gap: 10,
-                    marginBottom: 22,
+                    marginBottom: 20,
                   }}
                 >
-                  {Object.entries(scorecard.category_breakdown).map(([cat, stats]) => (
-                    <button
-                      type="button"
-                      key={cat}
-                      onClick={() => setEvalCategoryFilter(evalCategoryFilter === cat ? 'ALL' : cat)}
-                      className="nx-card"
-                      style={{
-                        padding: 12,
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        borderColor:
-                          evalCategoryFilter === cat ? 'rgba(255,106,26,0.75)' : 'rgba(255,255,255,0.08)',
-                      }}
-                    >
-                      <div style={{ fontSize: 12, textTransform: 'uppercase', color: '#94a3b8' }}>
-                        {cat.replace('_', ' ')}
-                      </div>
-                      <div style={{ fontSize: 20, fontWeight: 700, color: '#3fb950', marginTop: 4 }}>
-                        {stats.passed}/{stats.total} ({(stats.pass_rate * 100).toFixed(0)}%)
-                      </div>
-                    </button>
-                  ))}
+                  {Object.entries(scorecard.category_breakdown).map(([cat, stats]) => {
+                    const active = evalCategoryFilter === cat;
+                    return (
+                      <button
+                        type="button"
+                        key={cat}
+                        onClick={() => setEvalCategoryFilter(active ? 'ALL' : cat)}
+                        className="nx-bay"
+                        style={{
+                          textAlign: 'left',
+                          cursor: 'pointer',
+                          borderColor: active ? 'var(--accent-display)' : 'var(--line-strong)',
+                          borderWidth: active ? 2 : 1,
+                        }}
+                      >
+                        <div className="k mono" style={{ fontSize: 11, textTransform: 'uppercase' }}>
+                          {cat.replace('_', ' ')}
+                        </div>
+                        <div className="mono" style={{ fontSize: 19, fontWeight: 700, color: 'var(--ok)', marginTop: 4 }}>
+                          {stats.passed}/{stats.total} ({(stats.pass_rate * 100).toFixed(0)}%)
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <h3 style={{ fontSize: 15, margin: 0 }}>
+                <div className="row between" style={{ marginBottom: 8 }}>
+                  <h3 style={{ margin: 0 }}>
                     Per-Question Verification Log ({filteredQuestions.length} shown)
                   </h3>
                   {evalCategoryFilter !== 'ALL' && (
                     <button
                       type="button"
-                      className="sug"
+                      className="ib"
                       onClick={() => setEvalCategoryFilter('ALL')}
                     >
                       Show All Categories
@@ -470,7 +430,7 @@ export default function App() {
                   )}
                 </div>
 
-                <div className="tscroll" style={{ maxHeight: 460 }}>
+                <div className="tscroll">
                   <table>
                     <thead>
                       <tr>
@@ -479,7 +439,7 @@ export default function App() {
                         <th>Category</th>
                         <th>Route</th>
                         <th>Question</th>
-                        <th>Rows</th>
+                        <th className="num">Rows</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -499,8 +459,9 @@ export default function App() {
                             <span
                               className="tag mono"
                               style={{
-                                color: q.passed ? '#3fb950' : '#f85149',
-                                borderColor: q.passed ? 'rgba(63,185,80,0.4)' : 'rgba(248,81,73,0.4)',
+                                color: q.passed ? 'var(--ok)' : 'var(--st-err)',
+                                borderColor: q.passed ? 'var(--ok)' : 'var(--st-err)',
+                                background: 'transparent',
                               }}
                             >
                               {q.passed ? 'PASS' : 'FAIL'}
@@ -508,7 +469,9 @@ export default function App() {
                           </td>
                           <td className="mono">{q.category}</td>
                           <td className="mono">{q.intent}</td>
-                          <td>{q.question}</td>
+                          <td style={{ whiteSpace: 'normal', minWidth: 260, fontFamily: 'var(--f-ui)' }}>
+                            {q.question}
+                          </td>
                           <td className="num">{q.actual_row_count}</td>
                         </tr>
                       ))}

@@ -1,0 +1,2 @@
+Introducing IGNIS (Flame in Freefall): 892 NASA/JAXA microgravity combustion experiments, 7-feature 0g vs. 1g MOC simulation, and row-verified safety dossiers built for the 2026 NASA Space Apps Challenge.
+Every number locks to a physical experiment ID — engineered to refuse before it fabricates.

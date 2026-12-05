@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 24,
+    "samples": [
+      0,
+      2,
+      8.74,
+      11,
+      14.5,
+      18,
+      21.5
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0,
+      2,
+      11,
+      14.5,
+      21.5
+    ],
+    "checked": 52,
+    "passed": 52
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 192
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/14268096-4572-438f-8ef3-4235ff54e601/frame-00-at-0.0s.png",
+      ".hyperframes/artifacts/snapshots/14268096-4572-438f-8ef3-4235ff54e601/frame-01-at-2.0s.png",
+      ".hyperframes/artifacts/snapshots/14268096-4572-438f-8ef3-4235ff54e601/frame-02-at-11.0s.png",
+      ".hyperframes/artifacts/snapshots/14268096-4572-438f-8ef3-4235ff54e601/frame-03-at-14.5s.png",
+      ".hyperframes/artifacts/snapshots/14268096-4572-438f-8ef3-4235ff54e601/frame-04-at-21.5s.png"
+    ],
+    "times": [
+      0,
+      2,
+      11,
+      14.5,
+      21.5
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "28d9ff1e-7fa4-4d45-be74-a2dd23d1a46e",
+    "revision": "b8d620c2-e1de-46bb-9979-2d8f5facf936",
+    "report": "/home/vaibhav/Code/ NSAP/brag-output/composition/.hyperframes/artifacts/checks/28d9ff1e-7fa4-4d45-be74-a2dd23d1a46e.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.9.91",
+    "updateAvailable": false
+  }
+}

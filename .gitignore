@@ -14,6 +14,9 @@ procedure.md
 node_modules/
 .vite/
 .vitest-cache/
-
+.agents/
+.codex/
+.impeccable/
+skills/
 
 certs/ca-bundle.pem

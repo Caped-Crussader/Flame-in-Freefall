@@ -1,4 +1,5 @@
 import type { ApiError, Meta } from '../types';
+import { IconClose } from './Icons';
 import { Val } from './Val';
 
 interface Props {
@@ -12,7 +13,7 @@ export function DatasetFooter({ meta, error, onRetry }: Props) {
     <footer className="foot" aria-label="Dataset information">
       {error ? (
         <div role="alert" className="b-error banner">
-          <span aria-hidden="true">✕</span> Dataset information unavailable: {error.message}
+          <IconClose size={14} /> Dataset information unavailable: {error.message}
           {error.requestId && (
             <>
               {' '}

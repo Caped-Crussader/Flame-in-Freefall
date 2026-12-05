@@ -16,7 +16,7 @@ export function QuestionInput({ value, onChange, onSubmit, disabled, maxLength, 
   const empty = value.trim().length === 0;
   return (
     <form
-      className="card ask dossier"
+      className="card ask"
       aria-label="Ask a question"
       onSubmit={(e) => {
         e.preventDefault();
@@ -41,11 +41,15 @@ export function QuestionInput({ value, onChange, onSubmit, disabled, maxLength, 
           }
         }}
       />
-      <div className="row between">
+      <div className="row between" style={{ marginTop: 8 }}>
         <span id={`${id}-hint`} className="k">
           Enter to send · Shift+Enter for a new line
         </span>
-        <span id={`${id}-count`} className={`k mono ${nearLimit ? 'warn-ink' : ''}`} aria-label={`${value.length} of ${maxLength} characters`}>
+        <span
+          id={`${id}-count`}
+          className={`k mono ${nearLimit ? 'warn-ink' : ''}`}
+          aria-label={`${value.length} of ${maxLength} characters`}
+        >
           {value.length} / {maxLength}
         </span>
       </div>

@@ -1,10 +1,10 @@
 const MEMBERS = [
-  { name: 'Moaz Hassanein', handle: '@moazhassanein', owner: true },
-  { name: 'Gehad Abdulaziz Ibrahim Abdulaziz', handle: '@gehad_abdulaziz' },
-  { name: 'Mohab Kamal', handle: '@mohab_kamal' },
-  { name: 'Nour Hatem Mohamed ElMahdy AbouSarea', handle: '@nourhatem' },
-  { name: 'Omar Ayman', handle: '@omaraymanzaid' },
-  { name: 'Moataz Mohamed Abdelrahman', handle: '@moataz2675' },
+  { name: 'Vaibhav Toraskar', role: 'Project Lead · Repository Owner', owner: true },
+  { name: 'Karan Mahadik', role: 'Team Member' },
+  { name: 'Ved Rankale', role: 'Team Member' },
+  { name: 'Shreyash Sawant', role: 'Team Member' },
+  { name: 'Luke Fernandes', role: 'Team Member' },
+  { name: 'Chahel Panjikar', role: 'Team Member' },
 ];
 
 function initials(n: string): string {
@@ -15,31 +15,46 @@ function initials(n: string): string {
 export function Team() {
   return (
     <main className="nx-page" id="main">
-      <header className="nx-head nx-rise">
-        <p className="nx-eyebrow">Local event · Giza, Egypt</p>
-        <h1 className="sm">Beauty and the Beasts</h1>
+      <header className="nx-head">
+        <h1 className="sm">Project Team</h1>
         <p className="nx-lead">
-          Six builders taking on the Flame in Freefall challenge: SI-powered fire safety insights from microgravity
-          combustion data.
+          2026 NASA Space Apps Challenge — Six builders behind Flame in Freefall (IGNIS):
+          evidence-locked fire safety insights from microgravity combustion data.
         </p>
       </header>
 
       <section className="nx-members">
-        {MEMBERS.map((m, i) => (
-          <article className="nx-card member" key={m.handle} style={{ animationDelay: `${i * 70}ms` }}>
-            <div className="nx-avatar" aria-hidden="true">{initials(m.name)}</div>
+        {MEMBERS.map((m) => (
+          <article className="nx-card member" key={m.name}>
+            <div className="nx-avatar" aria-hidden="true">
+              {initials(m.name)}
+            </div>
             <div>
               <h3>{m.name}</h3>
-              <p className="mute small">{m.handle}</p>
-              {m.owner && <span className="nx-tag">Team owner</span>}
+              <p className="mute small" style={{ margin: '2px 0 4px' }}>
+                {m.role}
+              </p>
+              {m.owner && <span className="tag i">Owner</span>}
             </div>
           </article>
         ))}
       </section>
 
       <section className="nx-cta">
-        <h2>See what we built</h2>
-        <a className="nx-btn" href="#/ask">Try IGNIS</a>
+        <div>
+          <h2 style={{ marginBottom: 4 }}>Audit IGNIS live</h2>
+          <p className="k" style={{ margin: 0 }}>
+            Query all 892 NASA PSI combustion experiments or run a cabin atmosphere risk simulation.
+          </p>
+        </div>
+        <div className="nx-actions">
+          <a className="btn alt" href="#/simulator">
+            Open Risk Simulator
+          </a>
+          <a className="btn" href="#/ask">
+            Ask IGNIS →
+          </a>
+        </div>
       </section>
     </main>
   );

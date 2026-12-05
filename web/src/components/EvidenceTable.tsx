@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { sortRows, type SortDir, type SortKey } from '../lib/sort';
 import type { EvidenceRow } from '../types';
+import { IconFlag } from './Icons';
 import { Val } from './Val';
 
 interface Props {
@@ -105,7 +106,8 @@ export function EvidenceTable({ rows, highlight, onOpen }: Props) {
                       ) : (
                         r.flags.map((f) => (
                           <span key={f} className="tag flag">
-                            <span aria-hidden="true">⚑</span> {f}
+                            <IconFlag size={12} />
+                            <span>{f}</span>
                           </span>
                         ))
                       )}

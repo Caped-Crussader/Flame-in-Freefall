@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T17:15:00Z",
+  "title": "Design System: IGNIS · Flame in Freefall",
+  "extensions": {
+    "colorMeta": {
+      "signal-vermilion": {
+        "role": "primary",
+        "displayName": "Signal Vermilion",
+        "canonical": "#DC3B19",
+        "tonalRamp": [
+          "oklch(18% 0.05 32)",
+          "oklch(28% 0.09 32)",
+          "oklch(39% 0.14 32)",
+          "oklch(50% 0.19 32)",
+          "oklch(59% 0.21 32)",
+          "oklch(71% 0.16 32)",
+          "oklch(83% 0.09 32)",
+          "oklch(94% 0.03 32)"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#B52D0E",
+        "tonalRamp": [
+          "oklch(16% 0.05 32)",
+          "oklch(26% 0.09 32)",
+          "oklch(37% 0.14 32)",
+          "oklch(48% 0.18 32)",
+          "oklch(57% 0.19 32)",
+          "oklch(69% 0.15 32)",
+          "oklch(82% 0.08 32)",
+          "oklch(94% 0.025 32)"
+        ]
+      },
+      "telemetry-cobalt": {
+        "role": "secondary",
+        "displayName": "Telemetry Cobalt",
+        "canonical": "#1B4D9B",
+        "tonalRamp": [
+          "oklch(17% 0.04 256)",
+          "oklch(27% 0.08 256)",
+          "oklch(38% 0.13 256)",
+          "oklch(45% 0.15 256)",
+          "oklch(56% 0.14 256)",
+          "oklch(69% 0.11 256)",
+          "oklch(82% 0.06 256)",
+          "oklch(94% 0.02 256)"
+        ]
+      },
+      "status-nominal": {
+        "role": "tertiary",
+        "displayName": "Status Nominal",
+        "canonical": "#0F6B46",
+        "tonalRamp": [
+          "oklch(17% 0.04 160)",
+          "oklch(28% 0.07 160)",
+          "oklch(38% 0.10 160)",
+          "oklch(48% 0.12 160)",
+          "oklch(59% 0.13 160)",
+          "oklch(72% 0.10 160)",
+          "oklch(84% 0.05 160)",
+          "oklch(95% 0.02 160)"
+        ]
+      },
+      "status-warning": {
+        "role": "tertiary",
+        "displayName": "Status Warning",
+        "canonical": "#9A4204",
+        "tonalRamp": [
+          "oklch(17% 0.04 48)",
+          "oklch(28% 0.08 48)",
+          "oklch(39% 0.11 48)",
+          "oklch(48% 0.14 48)",
+          "oklch(60% 0.14 48)",
+          "oklch(73% 0.11 48)",
+          "oklch(85% 0.06 48)",
+          "oklch(95% 0.02 48)"
+        ]
+      },
+      "status-error": {
+        "role": "tertiary",
+        "displayName": "Status Error",
+        "canonical": "#B01E2B",
+        "tonalRamp": [
+          "oklch(16% 0.05 18)",
+          "oklch(27% 0.10 18)",
+          "oklch(38% 0.14 18)",
+          "oklch(47% 0.18 18)",
+          "oklch(58% 0.18 18)",
+          "oklch(70% 0.13 18)",
+          "oklch(83% 0.07 18)",
+          "oklch(94% 0.02 18)"
+        ]
+      },
+      "status-modeled": {
+        "role": "tertiary",
+        "displayName": "Status Modeled",
+        "canonical": "#4D3FA8",
+        "tonalRamp": [
+          "oklch(17% 0.05 280)",
+          "oklch(28% 0.09 280)",
+          "oklch(39% 0.13 280)",
+          "oklch(46% 0.16 280)",
+          "oklch(58% 0.15 280)",
+          "oklch(70% 0.11 280)",
+          "oklch(83% 0.06 280)",
+          "oklch(94% 0.02 280)"
+        ]
+      },
+      "archival-bone": {
+        "role": "neutral",
+        "displayName": "Archival Bone",
+        "canonical": "#F2EFE9",
+        "tonalRamp": [
+          "oklch(16% 0.008 82)",
+          "oklch(28% 0.009 82)",
+          "oklch(40% 0.010 82)",
+          "oklch(52% 0.011 82)",
+          "oklch(65% 0.011 82)",
+          "oklch(77% 0.010 82)",
+          "oklch(88% 0.009 82)",
+          "oklch(95% 0.008 82)"
+        ]
+      },
+      "specimen-bay": {
+        "role": "neutral",
+        "displayName": "Specimen Bay",
+        "canonical": "#EAE5DC",
+        "tonalRamp": [
+          "oklch(15% 0.009 80)",
+          "oklch(27% 0.011 80)",
+          "oklch(39% 0.012 80)",
+          "oklch(51% 0.013 80)",
+          "oklch(64% 0.013 80)",
+          "oklch(76% 0.012 80)",
+          "oklch(87% 0.011 80)",
+          "oklch(92% 0.011 80)"
+        ]
+      },
+      "elevated-bone": {
+        "role": "neutral",
+        "displayName": "Elevated Bone",
+        "canonical": "#F8F6F1",
+        "tonalRamp": [
+          "oklch(16% 0.006 84)",
+          "oklch(28% 0.007 84)",
+          "oklch(40% 0.008 84)",
+          "oklch(53% 0.009 84)",
+          "oklch(66% 0.009 84)",
+          "oklch(78% 0.008 84)",
+          "oklch(89% 0.007 84)",
+          "oklch(97% 0.006 84)"
+        ]
+      },
+      "bone-hover": {
+        "role": "neutral",
+        "displayName": "Bone Hover",
+        "canonical": "#E2DDD2",
+        "tonalRamp": [
+          "oklch(15% 0.010 80)",
+          "oklch(26% 0.012 80)",
+          "oklch(38% 0.013 80)",
+          "oklch(50% 0.014 80)",
+          "oklch(63% 0.014 80)",
+          "oklch(75% 0.013 80)",
+          "oklch(85% 0.012 80)",
+          "oklch(90% 0.011 80)"
+        ]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#141518",
+        "tonalRamp": [
+          "oklch(14% 0.006 260)",
+          "oklch(24% 0.007 260)",
+          "oklch(36% 0.008 260)",
+          "oklch(48% 0.008 260)",
+          "oklch(61% 0.007 260)",
+          "oklch(73% 0.006 260)",
+          "oklch(84% 0.005 260)",
+          "oklch(94% 0.003 260)"
+        ]
+      },
+      "slate-mute": {
+        "role": "neutral",
+        "displayName": "Slate Mute",
+        "canonical": "#484E59",
+        "tonalRamp": [
+          "oklch(16% 0.010 258)",
+          "oklch(27% 0.014 258)",
+          "oklch(38% 0.017 258)",
+          "oklch(47% 0.018 258)",
+          "oklch(60% 0.016 258)",
+          "oklch(72% 0.012 258)",
+          "oklch(84% 0.008 258)",
+          "oklch(94% 0.004 258)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "rgba(20, 21, 24, 0.22)",
+        "tonalRamp": [
+          "oklch(15% 0.004 260)",
+          "oklch(26% 0.005 260)",
+          "oklch(38% 0.005 260)",
+          "oklch(50% 0.005 260)",
+          "oklch(63% 0.005 260)",
+          "oklch(75% 0.004 260)",
+          "oklch(86% 0.003 260)",
+          "oklch(94% 0.002 260)"
+        ]
+      },
+      "disabled-slate": {
+        "role": "neutral",
+        "displayName": "Disabled Slate",
+        "canonical": "#757C87",
+        "tonalRamp": [
+          "oklch(16% 0.008 258)",
+          "oklch(27% 0.011 258)",
+          "oklch(39% 0.013 258)",
+          "oklch(51% 0.014 258)",
+          "oklch(58% 0.015 258)",
+          "oklch(71% 0.011 258)",
+          "oklch(83% 0.007 258)",
+          "oklch(94% 0.003 258)"
+        ]
+      },
+      "carbon-plate": {
+        "role": "neutral",
+        "displayName": "Carbon Plate",
+        "canonical": "#0F1115",
+        "tonalRamp": [
+          "oklch(13% 0.008 262)",
+          "oklch(22% 0.010 262)",
+          "oklch(34% 0.011 262)",
+          "oklch(46% 0.011 262)",
+          "oklch(59% 0.010 262)",
+          "oklch(72% 0.008 262)",
+          "oklch(84% 0.005 262)",
+          "oklch(94% 0.003 262)"
+        ]
+      },
+      "carbon-bay": {
+        "role": "neutral",
+        "displayName": "Carbon Bay",
+        "canonical": "#151921",
+        "tonalRamp": [
+          "oklch(15% 0.011 262)",
+          "oklch(24% 0.013 262)",
+          "oklch(36% 0.014 262)",
+          "oklch(48% 0.014 262)",
+          "oklch(61% 0.012 262)",
+          "oklch(73% 0.009 262)",
+          "oklch(85% 0.006 262)",
+          "oklch(94% 0.003 262)"
+        ]
+      },
+      "carbon-panel": {
+        "role": "neutral",
+        "displayName": "Carbon Panel",
+        "canonical": "#181C24",
+        "tonalRamp": [
+          "oklch(16% 0.012 262)",
+          "oklch(25% 0.014 262)",
+          "oklch(37% 0.015 262)",
+          "oklch(49% 0.015 262)",
+          "oklch(62% 0.013 262)",
+          "oklch(74% 0.010 262)",
+          "oklch(85% 0.006 262)",
+          "oklch(94% 0.003 262)"
+        ]
+      },
+      "carbon-hover": {
+        "role": "neutral",
+        "displayName": "Carbon Hover",
+        "canonical": "#212733",
+        "tonalRamp": [
+          "oklch(18% 0.014 262)",
+          "oklch(27% 0.017 262)",
+          "oklch(39% 0.017 262)",
+          "oklch(51% 0.017 262)",
+          "oklch(63% 0.014 262)",
+          "oklch(75% 0.011 262)",
+          "oklch(86% 0.007 262)",
+          "oklch(94% 0.003 262)"
+        ]
+      },
+      "carbon-mute": {
+        "role": "neutral",
+        "displayName": "Carbon Mute",
+        "canonical": "#A5ADBA",
+        "tonalRamp": [
+          "oklch(16% 0.010 258)",
+          "oklch(28% 0.014 258)",
+          "oklch(40% 0.016 258)",
+          "oklch(53% 0.016 258)",
+          "oklch(66% 0.015 258)",
+          "oklch(75% 0.015 258)",
+          "oklch(86% 0.010 258)",
+          "oklch(95% 0.005 258)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Monumental uppercase exhibition hero headline (Archivo 800, tight negative tracking)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Top-level workbench page headings on Simulator, Ask IGNIS, Explorer, Physics Lab, Corpus, and Team."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Exhibition section band titles and workbench card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Operational prose, scientific rationales, and answer markdown constrained to 58ch–72ch."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Tabular telemetry readouts, uppercase specimen plate bars, citation chips, and experiment identifiers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flat-by-default",
+        "value": "none",
+        "purpose": "Default resting state for all cards, ledgers, bays, and navigation surfaces; depth uses tonal paper stepping and 1px graphite rules."
+      },
+      {
+        "name": "shadow-light",
+        "value": "0 2px 6px rgba(20, 21, 24, 0.06)",
+        "purpose": "CSS --shadow token defined for rare lifted surfaces in the bone paper light theme."
+      },
+      {
+        "name": "shadow-dark",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.36)",
+        "purpose": "CSS --shadow token defined for rare lifted surfaces in the dark carbon-plate theme."
+      },
+      {
+        "name": "scrim-modal",
+        "value": "rgba(20, 21, 24, 0.56)",
+        "purpose": "Modal backdrop scrim isolating the right-docked 560px provenance detail drawer without backdrop blur."
+      }
+    ],
+    "motion": [
+      {
+        "name": "--ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Tactile press compression (140ms–150ms scale 0.97), slider thumb feedback, progress bar fills (220ms), and drawer scrim fade (200ms)."
+      },
+      {
+        "name": "--ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Symmetric state transitions defined in root motion tokens."
+      },
+      {
+        "name": "--ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Slide-over provenance detail drawer entrance (260ms from translateX(32px) via @starting-style)."
+      },
+      {
+        "name": "reduced-motion-clamp",
+        "value": "120ms ease (opacity, color, background-color, border-color only)",
+        "purpose": "Honors prefers-reduced-motion: reduce by disabling all keyframe animations and clamping transitions to non-transform properties."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Mobile layout: compacts masthead to 46px min-height, hides subtitle metadata, stacks specimen chambers, KPI ledgers, experiment grids, and drawer key-value rows to 1 column."
+      },
+      {
+        "name": "md",
+        "value": "1020px",
+        "purpose": "Tablet layout: collapses asymmetric hero grid to 1 column, reflows 4-column KPI ledgers and architecture cells to 2 columns, and steps 3-column experiment grids to 2 columns."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast graphite ink button shifting to vermilion ink on hover with crisp 150ms tactile press compression.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Simulate Cabin Atmosphere →</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink, #141518); color: var(--bg, #F2EFE9); border: 1px solid var(--line-strong, #141518); border-radius: var(--r1, 2px); padding: 13px 22px; font-family: var(--f-ui, Inter, system-ui, sans-serif); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 180ms ease, color 180ms ease, border-color 180ms ease; } .ds-btn-primary:hover { background: var(--accent, #B52D0E); border-color: var(--accent, #B52D0E); color: var(--cta-hover-ink, #F2EFE9); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ruled outline button for secondary navigation and benchmark actions, filling with specimen bay tone on hover.",
+      "html": "<a href=\"#/ask\" class=\"ds-btn-secondary\">Query 892 NASA Tests</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: transparent; color: var(--ink, #141518); border: 1px solid var(--line-strong, #141518); border-radius: var(--r1, 2px); padding: 13px 22px; font-family: var(--f-ui, Inter, system-ui, sans-serif); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 180ms ease, color 180ms ease, border-color 180ms ease; } .ds-btn-secondary:hover { background: var(--bay, #EAE5DC); color: var(--ink, #141518); border-color: var(--line-strong, #141518); } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    },
+    {
+      "name": "Citation Chip",
+      "kind": "chip",
+      "refersTo": "chip-citation",
+      "description": "Clickable inline NASA experiment identifier pill linking Q&A claims straight to 44-column provenance drawers.",
+      "html": "<button type=\"button\" class=\"ds-chip\">[SIBAL-056-0G]</button>",
+      "css": ".ds-chip { display: inline-block; margin: 0 2px; padding: 1px 8px; border: 1px solid var(--cobalt, #1B4D9B); border-radius: var(--r1, 2px); font: 600 12px var(--f-mono, 'IBM Plex Mono', monospace); font-variant-numeric: tabular-nums; color: var(--cobalt, #1B4D9B); cursor: pointer; background: var(--panel, #F8F6F1); transition: background-color 150ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-chip:hover { background: var(--bay, #EAE5DC); } .ds-chip:active { transform: scale(0.96); } .ds-chip:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status & Provenance Tags",
+      "kind": "chip",
+      "refersTo": "badge-status",
+      "description": "Monospace provenance tags separating gravity regimes, specimen alerts, and dashed quarantine flags with geometric icons.",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-tag ds-tag-cobalt\">0g · Orbital</span><span class=\"ds-tag ds-tag-flag\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M4.5 3v14M4.5 4h10l-2 3.2 2 3.3h-10\"/></svg>AIRFLOW_QUARANTINED</span></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .ds-tag { display: inline-flex; align-items: center; gap: 5px; font: 600 11.5px var(--f-mono, 'IBM Plex Mono', monospace); padding: 3px 8px; border-radius: var(--r1, 2px); border: 1px solid var(--line, rgba(20, 21, 24, 0.22)); background: var(--bay, #EAE5DC); color: var(--ink, #141518); transition: border-color 150ms ease, transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-tag:hover { border-color: var(--line-strong, #141518); } .ds-tag:active { transform: scale(0.98); } .ds-tag-cobalt { color: var(--cobalt, #1B4D9B); border-color: var(--cobalt, #1B4D9B); background: transparent; } .ds-tag-flag { color: var(--st-warn, #9A4204); border-style: dashed; border-color: var(--st-warn, #9A4204); background: transparent; } .ds-tag:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    },
+    {
+      "name": "Specimen & Workbench Card",
+      "kind": "card",
+      "refersTo": "card-workbench",
+      "description": "Flat 4px-corner specimen card with exposed 1px graphite framing, tabular telemetry trio, and vermilion border highlight on hover.",
+      "html": "<button type=\"button\" class=\"ds-card\"><div class=\"ds-card-top\"><span class=\"ds-card-num\">BASS-II-041</span><span class=\"ds-card-regime\">0g</span></div><h3 class=\"ds-card-title\">PMMA Slab · BASS-II</h3><p class=\"ds-card-body\">Opposed-flow flame spread at 4.2 cm/s cabin draft.</p><div class=\"ds-card-meta\"><div><span>O₂</span><b>21.0%</b></div><div><span>Burn rate</span><b>1.84 mm/s</b></div><div><span>Temp</span><b>1480 K</b></div></div></button>",
+      "css": ".ds-card { width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; background: var(--panel, #F8F6F1); color: var(--ink, #141518); border: 1px solid var(--line-strong, #141518); border-radius: var(--r2, 4px); padding: 20px 22px; text-align: left; cursor: pointer; font-family: var(--f-ui, Inter, system-ui, sans-serif); transition: border-color 160ms ease, background-color 160ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-card:hover { background: var(--bay, #EAE5DC); border-color: var(--accent-display, #DC3B19); } .ds-card:active { transform: scale(0.985); } .ds-card:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; } .ds-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .ds-card-num { font: 600 11px var(--f-mono, 'IBM Plex Mono', monospace); color: var(--cobalt, #1B4D9B); letter-spacing: 0.08em; text-transform: uppercase; } .ds-card-regime { font: 600 11.5px var(--f-mono, 'IBM Plex Mono', monospace); color: var(--cobalt, #1B4D9B); border: 1px solid var(--cobalt, #1B4D9B); border-radius: var(--r1, 2px); padding: 2px 7px; } .ds-card-title { margin: 0; font-family: var(--f-head, Archivo, sans-serif); font-size: 17px; font-weight: 700; letter-spacing: -0.025em; } .ds-card-body { margin: 0; font-size: 13px; color: var(--mute, #484E59); line-height: 1.5; } .ds-card-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 10px; border-top: 1px solid var(--line, rgba(20, 21, 24, 0.22)); font-size: 12px; } .ds-card-meta span { display: block; color: var(--mute, #484E59); } .ds-card-meta b { display: block; font-family: var(--f-mono, 'IBM Plex Mono', monospace); font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 2px; }"
+    },
+    {
+      "name": "Query Input & Atmospheric Slider",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Sharp 2px-corner text input paired with a 0px-radius atmospheric range slider and square signal vermilion thumb.",
+      "html": "<div class=\"ds-field-group\"><label class=\"ds-label\" for=\"ds-q\">Query NASA PSI Archive</label><input id=\"ds-q\" type=\"text\" class=\"ds-input\" value=\"SIBAL cellulose MOC at 56.5 kPa\" /><label class=\"ds-label\" for=\"ds-o2\">Cabin O₂ Concentration (21.5%)</label><input id=\"ds-o2\" type=\"range\" class=\"ds-range\" min=\"14\" max=\"36\" value=\"21.5\" step=\"0.5\" /></div>",
+      "css": ".ds-field-group { display: grid; gap: 10px; font-family: var(--f-ui, Inter, system-ui, sans-serif); } .ds-label { font-weight: 600; font-size: 13px; color: var(--ink, #141518); } .ds-input { width: 100%; background: var(--bg, #F2EFE9); color: var(--ink, #141518); border: 1px solid var(--line-strong, #141518); border-radius: var(--r1, 2px); padding: 10px 12px; font-size: 14px; transition: border-color 160ms ease, background-color 160ms ease; } .ds-input:hover { background: var(--panel, #F8F6F1); } .ds-input:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; } .ds-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--line, rgba(20, 21, 24, 0.22)); border-radius: 0; cursor: pointer; } .ds-range:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 4px; } .ds-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 0; background: var(--accent-display, #DC3B19); border: 2px solid var(--ink, #141518); transition: transform 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-range::-webkit-slider-thumb:hover { transform: scale(1.15); } .ds-range::-webkit-slider-thumb:active { transform: scale(0.95); }"
+    },
+    {
+      "name": "Exhibition Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky 64px top bar with square vermilion registration dot, uppercase ruled index tabs, solid CTA pill, and Bone/Dark theme switcher.",
+      "html": "<header class=\"ds-nav\"><div class=\"ds-nav-in\"><a class=\"ds-brand\" href=\"#/\"><span class=\"ds-reg-dot\" aria-hidden=\"true\"></span><span>IGNIS</span><span class=\"ds-brand-meta\">FLAME IN FREEFALL · NASA PSI</span></a><nav class=\"ds-links\" aria-label=\"Primary navigation\"><a href=\"#/\" class=\"ds-on\">Overview</a><a href=\"#/simulator\" class=\"ds-cta\">Risk Simulator</a><a href=\"#/ask\">Ask IGNIS</a><button type=\"button\" class=\"ds-theme-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M14.8 12.6A5.8 5.8 0 0 1 7.4 5.2a5.8 5.8 0 1 0 7.4 7.4Z\"/></svg><span>Dark</span></button></nav></div></header>",
+      "css": ".ds-nav { background: var(--bg, #F2EFE9); border-bottom: 1px solid var(--line-strong, #141518); } .ds-nav-in { min-height: 64px; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .ds-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink, #141518); font-family: var(--f-display, Archivo, sans-serif); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-transform: uppercase; transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-brand:active { transform: scale(0.98); } .ds-reg-dot { width: 12px; height: 12px; background: var(--accent-display, #DC3B19); flex: none; } .ds-brand-meta { font: 500 11px var(--f-mono, 'IBM Plex Mono', monospace); letter-spacing: 0.08em; color: var(--mute, #484E59); padding-left: 10px; border-left: 1px solid var(--line, rgba(20, 21, 24, 0.22)); } .ds-links { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; } .ds-links a { padding: 6px 0; text-decoration: none; color: var(--ink, #141518); font: 600 12.5px var(--f-ui, Inter, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 2px solid transparent; transition: color 160ms ease, border-color 160ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-links a:hover { color: var(--accent, #B52D0E); } .ds-links a:active { transform: scale(0.97); } .ds-links a.ds-on { color: var(--accent, #B52D0E); border-bottom-color: var(--accent-display, #DC3B19); } .ds-links a.ds-cta { padding: 6px 12px; background: var(--ink, #141518); color: var(--bg, #F2EFE9); border-bottom-color: transparent; } .ds-links a.ds-cta:hover { background: var(--accent, #B52D0E); color: var(--cta-hover-ink, #F2EFE9); } .ds-theme-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--panel, #F8F6F1); color: var(--ink, #141518); border: 1px solid var(--line-strong, #141518); border-radius: var(--r1, 2px); padding: 5px 10px; font: 500 11.5px var(--f-mono, 'IBM Plex Mono', monospace); text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: background-color 160ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-theme-btn:hover { background: var(--panel-h, #E2DDD2); } .ds-theme-btn:active { transform: scale(0.97); } .ds-nav a:focus-visible, .ds-theme-btn:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    },
+    {
+      "name": "Dual-Channel Diagnostic Banner & Drawer Header",
+      "kind": "custom",
+      "refersTo": "drawer-provenance",
+      "description": "Status banner pairing distinct border pattern + geometric SVG icon with a compact drawer close control.",
+      "html": "<section class=\"ds-banner\" role=\"note\"><div class=\"ds-banner-top\"><h3><svg width=\"15\" height=\"15\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M10 3 16.5 10 10 17 3.5 10 10 3Z\"/></svg><span>Modeled data included</span></h3><button type=\"button\" class=\"ds-ib\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"m4.5 4.5 11 11M15.5 4.5l-11 11\"/></svg><span>Close</span></button></div><p>Some rows behind this answer come from partial-g models, not measured flight tests.</p></section>",
+      "css": ".ds-banner { background: var(--panel, #F8F6F1); color: var(--ink, #141518); border: 4px double var(--st-model, #4D3FA8); border-radius: var(--r2, 4px); padding: 12px 16px; font-family: var(--f-ui, Inter, system-ui, sans-serif); } .ds-banner-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .ds-banner h3 { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-head, Archivo, sans-serif); font-size: 16px; font-weight: 700; color: var(--st-model, #4D3FA8); } .ds-banner p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; } .ds-ib { display: inline-flex; align-items: center; gap: 6px; background: var(--panel, #F8F6F1); color: var(--ink, #141518); border: 1px solid var(--line-strong, #141518); border-radius: var(--r1, 2px); padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-ib:hover { background: var(--panel-h, #E2DDD2); } .ds-ib:active { transform: scale(0.97); } .ds-ib:focus-visible { outline: 2px solid var(--accent-display, #DC3B19); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swiss Aerospace Exhibition Catalog",
+    "overview": "IGNIS presents microgravity combustion telemetry as a high-contrast Swiss exhibition specimen plate anchored directly to verified NASA Physical Sciences Informatics (PSI) row identifiers and physical Minimum Oxygen Concentration (MOC) boundaries. Warm archival bone paper (`#F2EFE9`) and dense matte graphite ink (`#141518`) establish a calm, print-inspired scientific workbench where exposed `1px` architectural registration grids organize dense experimental tables, telemetry readouts, and coupled physics simulations without ornamental chrome.\n\nThe visual system adapts cleanly across two distinct operational modes: a persuasive editorial exhibition sheet on the landing overview (`1440px` max width) that demonstrates why `0g` spherical diffusion flames behave differently from `1g` buoyant flames, and dense operational workbenches (`1280px` max width) for the Risk Simulator, Ask IGNIS, Experiment Explorer, Physics Lab, and Corpus Analytics. An inverted carbon-plate dark theme (`#0F1115` ground with `#F2EFE9` ink) preserves identical stroke discipline and high-contrast legibility. IGNIS explicitly rejects near-black neon glassmorphism, backdrop blur, gradient text, ambient particle backdrops, and decorative eyebrow kickers above hero headings.",
+    "keyCharacteristics": [
+      "Warm archival bone paper (`#F2EFE9`) paired with matte graphite ink (`#141518`) and exposed `1px` structural registration rules.",
+      "Signal vermilion (`#DC3B19` display, `#B52D0E` accessible ink) reserved strictly for `0g` MOC hazard thresholds, active indicators, and primary registration marks.",
+      "Telemetry cobalt (`#1B4D9B`) dedicated to `1g` reference baselines, clickable experiment citation chips, and provenance links.",
+      "Dual-channel accessibility: every status and refusal state pairs semantic color with geometric iconography, typographic stamps, and distinct CSS border patterns.",
+      "Crisp tactile feedback (`scale(0.97)` on press under `150ms–260ms` cubic-bezier motion) with complete `prefers-reduced-motion` degradation."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rarity Rule",
+        "body": "Signal vermilion (`#DC3B19`) and vermilion ink (`#B52D0E`) are reserved for `0g` ignition thresholds, active focus rings, and interactive call-to-action highlights; never use vermilion for decorative fills or large page backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Channel Status Rule",
+        "body": "Meaning is never conveyed by color alone: every diagnostic banner and provenance tag pairs its semantic ink with a distinct geometric icon and a unique stroke style (solid `3px` for error, double `4px` for modeled data, dashed for insufficient evidence or warning flags, dotted `3px` for out-of-scope, groove `4px` for clarification).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Measurement Rule",
+        "body": "Every telemetry figure, KPI ledger readout, table cell, and experiment identifier uses `IBM Plex Mono` with `tabular-nums` enabled so oxygen percentages, kPa pressures, and burn rates align vertically across columns and live slider updates.",
+        "section": "typography"
+      },
+      {
+        "name": "The Condensed Exhibition Voice Rule",
+        "body": "Display and page headings use tight negative tracking (`-0.025em` to `-0.035em`) with balanced line wrapping; never apply decorative letter-spacing to `Archivo` headings or replace them with generic system fonts.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces rest at `0px` elevation and distinguish hierarchy through surface tone (`#F2EFE9` vs. `#EAE5DC` vs. `#F8F6F1`) and `1px` ink rules; never stack soft SaaS drop shadows onto cards or telemetry tiles.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Registration Grid Rule",
+        "body": "Multi-cell telemetry ledgers and specimen matrices share collapsed `1px` solid borders (`#141518`) rather than floating gaps with heavy outer shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** anchor every claim, telemetry figure, and status readout to `IBM Plex Mono` (`tabular-nums`) and expose row-level experiment IDs as interactive `1px`-bordered citation chips (`#1B4D9B`).",
+      "**Do** keep surfaces flat (`0px` shadow) and communicate containment through stepped bone paper tones (`#F2EFE9`, `#EAE5DC`, `#F8F6F1`) and `1px` solid `#141518` borders.",
+      "**Do** pair every status, warning, modeled-data, or refusal state with both a geometric `20×20` miter-join SVG icon and a distinct border pattern (solid, double, dashed, dotted, or groove).",
+      "**Do** restrict signal vermilion (`#DC3B19` / `#B52D0E`) to `0g` flammability thresholds, active indicators, focus rings, and primary hover fills so its visual urgency stays sharp.",
+      "**Do** provide tactile `scale(0.97)` press compression under `150ms` `cubic-bezier(0.23, 1, 0.32, 1)` while honoring `prefers-reduced-motion: reduce` (`animation: none`, `120ms ease` color/opacity transitions)."
+    ],
+    "donts": [
+      "**Don't** introduce dark neon glassmorphism, `backdrop-filter: blur(...)`, gradient headline fills, or decorative floating particle canvases anywhere in the application.",
+      "**Don't** place uppercase eyebrow kickers above hero `<h1>` titles; lead directly with monumental `Archivo` typography and ground archival metadata underneath.",
+      "**Don't** round buttons, inputs, chips, or workbench cards into soft consumer pills (`>4px` radius); maintain `2px` and `4px` architectural corners (with `0px` square slider thumbs).",
+      "**Don't** use generic rounded icon libraries or emoji glyphs in UI controls or diagnostic banners; use only square-cap, miter-join geometric SVGs.",
+      "**Don't** convey risk, modeled provenance, or error severity through color alone without accompanying text stamps and stroke differentiation."
+    ]
+  }
+}

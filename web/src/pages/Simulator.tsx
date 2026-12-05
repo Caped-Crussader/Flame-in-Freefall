@@ -6,6 +6,17 @@ import {
   type MissionSafetyDossier,
   type RiskSimulationResult,
 } from '../api/client';
+import {
+  IconAlert,
+  IconChart,
+  IconDocument,
+  IconDownload,
+  IconEye,
+  IconFlame,
+  IconPrinter,
+  IconScale,
+  IconShield,
+} from '../components/Icons';
 
 const POPULAR_MATERIALS = [
   'SIBAL (Cotton-Fiberglass Blend)',
@@ -62,11 +73,11 @@ function MocEnvelopeCanvas({
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    let ctx: CanvasRenderingContext2D | null = null;
+    let ctx: CanvasRenderingContext2D | null;
     try {
       ctx = canvas.getContext('2d');
     } catch {
-      return;
+      ctx = null;
     }
     if (!ctx) return;
 
@@ -92,7 +103,8 @@ function MocEnvelopeCanvas({
     const toX = (p: number) => padL + ((p - pMin) / (pMax - pMin)) * plotW;
     const toY = (o2: number) => padT + plotH - ((o2 - o2Min) / (o2Max - o2Min)) * plotH;
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#141518';
+    ctx.fillRect(0, 0, W, H);
 
     // 1. Draw 19x19 risk contour cells
     const cellW = plotW / Math.max(1, pGrid.length - 1);
@@ -130,9 +142,7 @@ function MocEnvelopeCanvas({
     // 3. Draw 0g Microgravity MOC solid cyan boundary curve
     ctx.save();
     ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 3.2;
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 8;
+    ctx.lineWidth = 3;
     ctx.beginPath();
     envelope.moc_0g_o2_pct.forEach((mocVal, idx) => {
       const x = toX(pGrid[idx]);
@@ -161,21 +171,28 @@ function MocEnvelopeCanvas({
     // 5. Reference Spacecraft Regimes
     const refs = [
       { label: 'ISS (21%)', p: 101.3, o2: 21.0 },
-      { label: 'EVA (26.5%)', p: 70.3, o2: 26.5 },
+      { label: 'Exploration (26.5%)', p: 70.3, o2: 26.5 },
       { label: 'Artemis SEA (34%)', p: 56.5, o2: 34.0 },
     ];
-    ctx.font = '600 11px Inter, sans-serif';
+    ctx.font = '600 10.5px Inter, sans-serif';
     for (const rm of refs) {
       const rx = toX(rm.p);
       const ry = toY(rm.o2);
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+      ctx.arc(rx, ry, 4.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#0f172a';
+      ctx.strokeStyle = '#141518';
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillText(rm.label, rx - 28, ry - 9);
+
+      const tw = ctx.measureText(rm.label).width;
+      const lx = Math.min(padL + plotW - tw - 8, Math.max(padL + 4, rx - tw / 2));
+      const ly = Math.max(padT + 14, ry - 11);
+      ctx.fillStyle = 'rgba(20, 21, 24, 0.88)';
+      ctx.fillRect(lx - 4, ly - 10, tw + 8, 14);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(rm.label, lx, ly + 1);
     }
 
     // 6. Selected User Operating Point
@@ -183,29 +200,32 @@ function MocEnvelopeCanvas({
     const uy = toY(Math.min(o2Max, Math.max(o2Min, oxygen)));
     ctx.save();
     ctx.fillStyle = '#facc15';
-    ctx.strokeStyle = '#000000';
+    ctx.strokeStyle = '#141518';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(ux, uy, 8, 0, Math.PI * 2);
+    ctx.arc(ux, uy, 7.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#fef08a';
-    ctx.font = '700 11px JetBrains Mono, monospace';
+
+    ctx.font = '700 11px IBM Plex Mono, monospace';
     const clampedHint = oxygen > o2Max ? ' [map edge 45%]' : '';
-    ctx.fillText(
-      `Selected (${oxygen.toFixed(1)}% O₂, ${pressure.toFixed(1)} kPa)${clampedHint}`,
-      Math.min(W - 220, Math.max(padL + 6, ux - 60)),
-      uy + 18,
-    );
+    const selLabel = `Selected (${oxygen.toFixed(1)}% O₂, ${pressure.toFixed(1)} kPa)${clampedHint}`;
+    const sw = ctx.measureText(selLabel).width;
+    const sx = Math.min(padL + plotW - sw - 8, Math.max(padL + 6, ux - sw / 2));
+    const sy = uy + 24 > padT + plotH - 8 ? uy - 15 : uy + 20;
+    ctx.fillStyle = 'rgba(20, 21, 24, 0.92)';
+    ctx.fillRect(sx - 5, sy - 11, sw + 10, 15);
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText(selLabel, sx, sy);
     ctx.restore();
 
     // 7. Axes labels & ticks
-    ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+    ctx.strokeStyle = 'rgba(242, 239, 233, 0.45)';
     ctx.lineWidth = 1;
     ctx.strokeRect(padL, padT, plotW, plotH);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px IBM Plex Mono, monospace';
     for (const pTick of [30, 50, 70, 90, 110]) {
       const tx = toX(pTick);
       ctx.fillText(`${pTick}`, tx - 10, H - 22);
@@ -252,7 +272,14 @@ function MocEnvelopeCanvas({
       width={520}
       height={340}
       onClick={handleClick}
-      style={{ width: '100%', height: 'auto', borderRadius: 12, cursor: 'crosshair' }}
+      style={{
+        width: '100%',
+        height: 'auto',
+        borderRadius: 2,
+        border: '1px solid var(--line-strong)',
+        cursor: 'crosshair',
+        display: 'block',
+      }}
     />
   );
 }
@@ -273,11 +300,11 @@ function AirflowQuenchCanvas({
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    let ctx: CanvasRenderingContext2D | null = null;
+    let ctx: CanvasRenderingContext2D | null;
     try {
       ctx = canvas.getContext('2d');
     } catch {
-      return;
+      ctx = null;
     }
     if (!ctx) return;
 
@@ -303,7 +330,8 @@ function AirflowQuenchCanvas({
     const toX = (f: number) => padL + ((f - fMin) / (fMax - fMin)) * plotW;
     const toY = (o2: number) => padT + plotH - ((o2 - o2Min) / (o2Max - o2Min)) * plotH;
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#141518';
+    ctx.fillRect(0, 0, W, H);
 
     const cellW = plotW / Math.max(1, fGrid.length - 1);
     const cellH = plotH / Math.max(1, o2Grid.length - 1);
@@ -357,12 +385,12 @@ function AirflowQuenchCanvas({
     ctx.fill();
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+    ctx.strokeStyle = 'rgba(242, 239, 233, 0.45)';
     ctx.lineWidth = 1;
     ctx.strokeRect(padL, padT, plotW, plotH);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px IBM Plex Mono, monospace';
     for (const fTick of [0, 10, 20, 30, 40, 50]) {
       const tx = toX(fTick);
       ctx.fillText(`${fTick}`, tx - 8, H - 22);
@@ -409,7 +437,14 @@ function AirflowQuenchCanvas({
       width={520}
       height={340}
       onClick={handleClick}
-      style={{ width: '100%', height: 'auto', borderRadius: 12, cursor: 'crosshair' }}
+      style={{
+        width: '100%',
+        height: 'auto',
+        borderRadius: 2,
+        border: '1px solid var(--line-strong)',
+        cursor: 'crosshair',
+        display: 'block',
+      }}
     />
   );
 }
@@ -425,7 +460,6 @@ export function Simulator() {
   const [copiedMd, setCopiedMd] = useState<boolean>(false);
 
   useEffect(() => {
-    setDossier(null);
     const ctl = new AbortController();
     simulateRisk(
       {
@@ -436,7 +470,10 @@ export function Simulator() {
       },
       ctl.signal,
     )
-      .then(setRes)
+      .then((next) => {
+        setRes(next);
+        setDossier(null);
+      })
       .catch(() => undefined);
     return () => ctl.abort();
   }, [oxygen, pressure, airflow, material]);
@@ -525,34 +562,39 @@ export function Simulator() {
 
   return (
     <main className="nx-page" id="main">
-      <header className="nx-head nx-rise">
-        <p className="nx-eyebrow">Random Forest + Microgravity Physics Model · 840 Physical Tests</p>
-        <h1 className="sm">Spacecraft & Lunar Habitat Flammability Simulator</h1>
+      <header className="nx-head">
+        <h1 className="sm">Spacecraft &amp; Lunar Habitat Flammability Simulator</h1>
         <p className="nx-lead">
-          Simulate cabin atmosphere fire risk, inspect the 2D Minimum Oxygen Concentration (MOC) boundary curve (0g vs.
-          1g NASA-STD-6001), and retrieve the 5 closest real NASA/JAXA flight experiments.
+          Random Forest + coupled 7-feature microgravity physics trained on 840 physical tests. Inspect the 2D
+          Minimum Oxygen Concentration (MOC) curve (0g vs. 1g NASA-STD-6001) and the 5 closest historical NASA/JAXA matches.
         </p>
       </header>
 
       <div className="nx-actions" style={{ marginBottom: 20 }}>
-        <button type="button" className="nx-btn ghost" onClick={() => applyPreset(21.0, 101.3, 8.0)}>
-          🛰️ ISS Standard (21% O₂, 101.3 kPa)
-        </button>
-        <button type="button" className="nx-btn" onClick={() => applyPreset(34.0, 56.5, 10.0)}>
-          🌙 Artemis Lunar Habitat (34% O₂, 56.5 kPa)
-        </button>
-        <button type="button" className="nx-btn ghost" onClick={() => applyPreset(30.0, 70.3, 6.0)}>
-          🌓 Lunar Interim (30% O₂, 70.3 kPa / 10.2 psi)
-        </button>
-        <button type="button" className="nx-btn ghost" onClick={() => applyPreset(100.0, 29.6, 2.0)}>
-          👩‍🚀 EVA Spacesuit (100% O₂, 29.6 kPa / 4.3 psi)
-        </button>
-        <button type="button" className="nx-btn ghost" onClick={() => applyPreset(85.0, 101.3, 4.0)}>
-          🔵 ACME CFI-G Extreme (85% O₂, 101.3 kPa)
-        </button>
-        <button type="button" className="nx-btn ghost" onClick={() => applyPreset(21.0, 101.3, 0.0)}>
-          🛑 Fans Off / Quiescent (21% O₂, 0 cm/s)
-        </button>
+        {[
+          { label: 'ISS Standard (21% O₂, 101.3 kPa)', o2: 21.0, kpa: 101.3, flow: 8.0 },
+          { label: 'Artemis Lunar Habitat (34% O₂, 56.5 kPa)', o2: 34.0, kpa: 56.5, flow: 10.0 },
+          { label: 'Lunar Interim (30% O₂, 70.3 kPa / 10.2 psi)', o2: 30.0, kpa: 70.3, flow: 6.0 },
+          { label: 'EVA Spacesuit (100% O₂, 29.6 kPa / 4.3 psi)', o2: 100.0, kpa: 29.6, flow: 2.0 },
+          { label: 'ACME CFI-G Extreme (85% O₂, 101.3 kPa)', o2: 85.0, kpa: 101.3, flow: 4.0 },
+          { label: 'Fans Off / Quiescent (21% O₂, 0 cm/s)', o2: 21.0, kpa: 101.3, flow: 0.0 },
+        ].map((p) => {
+          const isActive =
+            Math.abs(oxygen - p.o2) < 0.05 &&
+            Math.abs(pressure - p.kpa) < 0.05 &&
+            Math.abs(airflow - p.flow) < 0.05;
+          return (
+            <button
+              key={p.label}
+              type="button"
+              className={isActive ? 'nx-btn' : 'nx-btn ghost'}
+              aria-pressed={isActive}
+              onClick={() => applyPreset(p.o2, p.kpa, p.flow)}
+            >
+              {p.label}
+            </button>
+          );
+        })}
       </div>
 
       <section className="nx-card" style={{ marginBottom: 22 }}>
@@ -575,7 +617,6 @@ export function Simulator() {
               step={0.5}
               value={oxygen}
               onChange={(e) => setOxygen(Number(e.target.value))}
-              style={{ width: '100%' }}
             />
           </div>
 
@@ -594,7 +635,6 @@ export function Simulator() {
               step={0.5}
               value={pressure}
               onChange={(e) => setPressure(Number(e.target.value))}
-              style={{ width: '100%' }}
             />
           </div>
 
@@ -610,7 +650,6 @@ export function Simulator() {
               step={0.5}
               value={airflow}
               onChange={(e) => setAirflow(Number(e.target.value))}
-              style={{ width: '100%' }}
             />
           </div>
 
@@ -622,13 +661,6 @@ export function Simulator() {
               id="sim-mat"
               value={material}
               onChange={(e) => setMaterial(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '9px 12px',
-                borderRadius: 10,
-                border: '1px solid rgba(56, 189, 248, 0.35)',
-                fontSize: 14,
-              }}
             >
               {POPULAR_MATERIALS.map((m) => (
                 <option key={m} value={m}>
@@ -682,132 +714,75 @@ export function Simulator() {
           </div>
 
           {res.physics_diagnostics && (
-            <section className="nx-card" style={{ marginBottom: 20, padding: '16px 18px' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                  marginBottom: 12,
-                }}
-              >
-                <h3 style={{ margin: 0, fontSize: 16 }}>
-                  ⚛️ Physics-Informed Nondimensional Diagnostics (7-Feature Coupled Engine)
+            <section style={{ marginBottom: 20 }} aria-label="Physics-Informed Nondimensional Diagnostics">
+              <div className="row between" style={{ marginBottom: 10 }}>
+                <h3 style={{ margin: 0, fontSize: 16, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <IconFlame size={16} />
+                  <span>Physics-Informed Nondimensional Diagnostics (7-Feature Coupled Engine)</span>
                 </h3>
-                <span className="tag mono" style={{ color: '#38bdf8' }}>
+                <span className="tag d mono">
                   {res.physics_diagnostics.transport_regime} · Pe={res.physics_diagnostics.peclet_transport_factor.toFixed(2)}
                 </span>
               </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                  gap: 12,
-                }}
-              >
-                <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    background: 'rgba(15, 23, 42, 0.65)',
-                    border: '1px solid rgba(56, 189, 248, 0.2)',
-                  }}
-                >
-                  <div className="k" style={{ fontSize: 11 }}>
-                    O₂ Partial Pressure (P_O₂)
-                  </div>
-                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: '#f8fafc', marginTop: 2 }}>
-                    {res.physics_diagnostics.oxygen_partial_pressure_kpa.toFixed(2)} kPa
-                  </div>
-                  <div className="k" style={{ fontSize: 11 }}>
-                    {res.physics_diagnostics.normoxic_po2_ratio.toFixed(2)}× Earth Normoxic (21.27 kPa)
-                  </div>
+              <div className="nx-stats" style={{ margin: 0 }}>
+                <div className="nx-stat">
+                  <b className="small">{res.physics_diagnostics.oxygen_partial_pressure_kpa.toFixed(2)} kPa</b>
+                  <span>
+                    O₂ Partial Pressure · {res.physics_diagnostics.normoxic_po2_ratio.toFixed(2)}× Earth Normoxic (21.27 kPa)
+                  </span>
                 </div>
-
-                <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    background: 'rgba(15, 23, 42, 0.65)',
-                    border: '1px solid rgba(56, 189, 248, 0.2)',
-                  }}
-                >
-                  <div className="k" style={{ fontSize: 11 }}>
-                    Inert Diluent Heat-Sink (N₂/O₂)
-                  </div>
-                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: '#f8fafc', marginTop: 2 }}>
-                    {res.physics_diagnostics.diluent_to_o2_ratio.toFixed(2)} : 1
-                  </div>
-                  <div className="k" style={{ fontSize: 11 }}>
-                    Earth Air Baseline: 3.76 : 1
-                  </div>
+                <div className="nx-stat">
+                  <b className="small">{res.physics_diagnostics.diluent_to_o2_ratio.toFixed(2)} : 1</b>
+                  <span>Inert Diluent Heat-Sink (N₂/O₂) · Earth Air 3.76 : 1</span>
                 </div>
-
-                <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    background: 'rgba(15, 23, 42, 0.65)',
-                    border: '1px solid rgba(56, 189, 248, 0.2)',
-                  }}
-                >
-                  <div className="k" style={{ fontSize: 11 }}>
-                    0g MOC Limit vs. 1g STD-6001
-                  </div>
-                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: '#38bdf8', marginTop: 2 }}>
+                <div className="nx-stat">
+                  <b className="small" style={{ color: 'var(--cobalt)', whiteSpace: 'nowrap' }}>
                     {res.physics_diagnostics.moc_0g_limit_o2_pct.toFixed(1)}% vs.{' '}
-                    <span style={{ color: '#4ade80' }}>
+                    <span style={{ color: 'var(--ok)' }}>
                       {res.physics_diagnostics.moc_1g_std6001_limit_o2_pct.toFixed(1)}%
                     </span>
-                  </div>
-                  <div className="k" style={{ fontSize: 11 }}>
-                    0g ignites {(res.physics_diagnostics.moc_1g_std6001_limit_o2_pct - res.physics_diagnostics.moc_0g_limit_o2_pct).toFixed(1)}% O₂ lower than 1g
-                  </div>
+                  </b>
+                  <span>
+                    0g vs. 1g STD-6001 MOC · Ignites{' '}
+                    {(
+                      res.physics_diagnostics.moc_1g_std6001_limit_o2_pct -
+                      res.physics_diagnostics.moc_0g_limit_o2_pct
+                    ).toFixed(1)}
+                    % O₂ lower
+                  </span>
                 </div>
-
-                <div
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    background: 'rgba(15, 23, 42, 0.65)',
-                    border: '1px solid rgba(56, 189, 248, 0.2)',
-                  }}
-                >
-                  <div className="k" style={{ fontSize: 11 }}>
-                    0g MOC Safety Margin
-                  </div>
-                  <div
-                    className="mono"
+                <div className={'nx-stat ' + (res.physics_diagnostics.moc_safety_margin_o2_pct < 0 ? 'red' : '')}>
+                  <b
+                    className="small"
                     style={{
-                      fontSize: 18,
-                      fontWeight: 700,
-                      color: res.physics_diagnostics.moc_safety_margin_o2_pct >= 0 ? '#4ade80' : '#f87171',
-                      marginTop: 2,
+                      color: res.physics_diagnostics.moc_safety_margin_o2_pct >= 0 ? 'var(--ok)' : 'var(--st-err)',
                     }}
                   >
                     {res.physics_diagnostics.moc_safety_margin_o2_pct >= 0 ? '+' : ''}
                     {res.physics_diagnostics.moc_safety_margin_o2_pct.toFixed(1)}% O₂
-                  </div>
-                  <div className="k" style={{ fontSize: 11 }}>
+                  </b>
+                  <span>
+                    0g MOC Safety Margin ·{' '}
                     {res.physics_diagnostics.moc_safety_margin_o2_pct >= 0
                       ? 'Below 0g self-sustained limit'
                       : 'Exceeds 0g MOC flammability boundary'}
-                  </div>
+                  </span>
                 </div>
               </div>
             </section>
           )}
 
           <section className="nx-card" style={{ marginBottom: 22 }}>
-            <h3>🗺️ Interactive 2D Flammability Envelope & MOC Boundary Curves</h3>
-            <p className="k" style={{ marginBottom: 14 }}>
+            <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+              <IconChart size={16} />
+              <span>Interactive 2D Flammability Envelope &amp; MOC Boundary Curves</span>
+            </h3>
+            <p className="k" style={{ marginBottom: 14, marginTop: 4 }}>
               <strong>Left:</strong> Pressure vs. O₂ surface showing the{' '}
-              <span style={{ color: '#38bdf8', fontWeight: 600 }}>0g Microgravity MOC Boundary (solid cyan)</span> vs.{' '}
-              <span style={{ color: '#4ade80', fontWeight: 600 }}>1g NASA-STD-6001 MOC (dashed green)</span>.{' '}
+              <span style={{ color: 'var(--cobalt)', fontWeight: 600 }}>0g Microgravity MOC Boundary (solid cyan line)</span> vs.{' '}
+              <span style={{ color: 'var(--ok)', fontWeight: 600 }}>1g NASA-STD-6001 MOC (dashed green line)</span>.{' '}
               <strong>Right:</strong> Ventilation U-curve showing Diffusive Quenching (&lt;1.5 cm/s) vs. High-Flow
-              Blowoff (&gt;32 cm/s). Click either map to update parameters!
+              Blowoff (&gt;32 cm/s). Click either map to update parameters.
             </p>
             <div
               style={{
@@ -841,14 +816,20 @@ export function Simulator() {
             </div>
           </section>
 
-          <div className="nx-grid" style={{ gridTemplateColumns: '1fr 1fr', gap: 18, marginBottom: 22 }}>
-            <article className="nx-card">
-              <h3>⚖️ 1g NASA-STD-6001 vs. Microgravity Comparison</h3>
-              <p style={{ marginTop: 8 }}>{res.std6001_comparison}</p>
+          <div className="nx-grid two" style={{ marginBottom: 22 }}>
+            <article className="nx-card" style={{ marginBottom: 0 }}>
+              <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <IconScale size={16} />
+                <span>1g NASA-STD-6001 vs. Microgravity Comparison</span>
+              </h3>
+              <p style={{ marginTop: 8, marginBottom: 0 }}>{res.std6001_comparison}</p>
             </article>
-            <article className="nx-card">
-              <h3>🛡️ Recommended Spacecraft Fire-Safety Controls</h3>
-              <ul style={{ margin: '8px 0 0', paddingLeft: 20, color: '#cbd5e1' }}>
+            <article className="nx-card" style={{ marginBottom: 0 }}>
+              <h3 style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <IconShield size={16} />
+                <span>Recommended Spacecraft Fire-Safety Controls</span>
+              </h3>
+              <ul style={{ margin: '8px 0 0', paddingLeft: 20, color: 'var(--ink)' }}>
                 {res.recommendations.map((rec) => (
                   <li key={rec} style={{ marginBottom: 6 }}>
                     {rec}
@@ -860,31 +841,22 @@ export function Simulator() {
 
           {res.detection_suppression && (
             <section className="nx-card" style={{ marginBottom: 22 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 10,
-                  marginBottom: 14,
-                }}
-              >
+              <div className="row between" style={{ marginBottom: 14 }}>
                 <div>
-                  <p className="nx-eyebrow" style={{ margin: 0 }}>
+                  <div className="nx-card-num" style={{ marginBottom: 4 }}>
                     SAME · SAME-R · DAFT / DAFT-2 · SLICE · SAFFIRE IV–VI · MGM
-                  </p>
-                  <h3 style={{ margin: '4px 0 0', fontSize: 19 }}>
-                    🚨 Spacecraft Fire Detection, Suppression & Post-Fire Cleanup Advisor
+                  </div>
+                  <h3 style={{ margin: 0, fontSize: 18, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <IconAlert size={16} />
+                    <span>Spacecraft Fire Detection, Suppression &amp; Post-Fire Cleanup Advisor</span>
                   </h3>
                 </div>
                 <span
                   className="tag mono"
                   style={{
-                    color:
-                      res.detection_suppression.estimated_peak_co_ppm >= 55
-                        ? '#f87171'
-                        : '#4ade80',
+                    color: res.detection_suppression.estimated_peak_co_ppm >= 55 ? 'var(--st-err)' : 'var(--ok)',
+                    borderColor: res.detection_suppression.estimated_peak_co_ppm >= 55 ? 'var(--st-err)' : 'var(--ok)',
+                    background: 'transparent',
                   }}
                 >
                   Peak CO: {res.detection_suppression.estimated_peak_co_ppm.toFixed(0)} ppm ·{' '}
@@ -897,21 +869,14 @@ export function Simulator() {
                 className="nx-grid"
                 style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16, marginBottom: 18 }}
               >
-                <div
-                  style={{
-                    padding: 16,
-                    borderRadius: 12,
-                    background: 'rgba(15, 23, 42, 0.72)',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
-                  }}
-                >
+                <div className="nx-bay">
                   <div className="k" style={{ fontSize: 11, textTransform: 'uppercase' }}>
                     Optimal Smoke Detector Modality (SAME / SAME-R)
                   </div>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: '#38bdf8', marginTop: 4 }}>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--cobalt)', marginTop: 4 }}>
                     {res.detection_suppression.recommended_detector_modality}
                   </div>
-                  <p className="k" style={{ marginTop: 8, lineHeight: 1.5, color: '#cbd5e1' }}>
+                  <p className="k" style={{ marginTop: 8, lineHeight: 1.5, color: 'var(--ink)' }}>
                     {res.detection_suppression.detector_rationale}
                   </p>
 
@@ -922,17 +887,17 @@ export function Simulator() {
                       gap: 8,
                       marginTop: 12,
                       paddingTop: 10,
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
+                      borderTop: '1px solid var(--line)',
                     }}
                   >
                     <div>
                       <div className="k" style={{ fontSize: 11 }}>
                         0g Smoke CMD
                       </div>
-                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
+                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: 'var(--ink)' }}>
                         {res.detection_suppression.smoke_cmd_0g_um.toFixed(2)} μm
                       </div>
-                      <div className="k" style={{ fontSize: 10 }}>
+                      <div className="k" style={{ fontSize: 10.5 }}>
                         vs. {res.detection_suppression.smoke_cmd_1g_um.toFixed(2)} μm in 1g
                       </div>
                     </div>
@@ -940,10 +905,10 @@ export function Simulator() {
                       <div className="k" style={{ fontSize: 11 }}>
                         Laser Photoelectric
                       </div>
-                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: '#4ade80' }}>
+                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: 'var(--ok)' }}>
                         {(res.detection_suppression.photoelectric_sensitivity * 100).toFixed(0)}%
                       </div>
-                      <div className="k" style={{ fontSize: 10 }}>
+                      <div className="k" style={{ fontSize: 10.5 }}>
                         0g Mie scattering
                       </div>
                     </div>
@@ -951,10 +916,10 @@ export function Simulator() {
                       <div className="k" style={{ fontSize: 11 }}>
                         Ionization (Am-241)
                       </div>
-                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: '#fbbf24' }}>
+                      <div className="mono" style={{ fontSize: 16, fontWeight: 700, color: 'var(--st-warn)' }}>
                         {(res.detection_suppression.ionization_sensitivity * 100).toFixed(0)}%
                       </div>
-                      <div className="k" style={{ fontSize: 10 }}>
+                      <div className="k" style={{ fontSize: 10.5 }}>
                         Alarm ~{res.detection_suppression.estimated_alarm_time_s.toFixed(0)}s
                       </div>
                     </div>
@@ -962,26 +927,21 @@ export function Simulator() {
                 </div>
 
                 {/* Lunar Dust Discrimination & CO Toxicity Warning */}
-                <div
-                  style={{
-                    padding: 16,
-                    borderRadius: 12,
-                    background: 'rgba(15, 23, 42, 0.72)',
-                    border: '1px solid rgba(251, 146, 60, 0.28)',
-                  }}
-                >
+                <div className="nx-bay" style={{ borderColor: 'var(--st-warn)' }}>
                   <div className="k" style={{ fontSize: 11, textTransform: 'uppercase' }}>
-                    CO Toxicity & Lunar Regolith False-Alarm Mitigation (DAFT / MGM / SAFFIRE)
+                    CO Toxicity &amp; Lunar Regolith False-Alarm Mitigation (DAFT / MGM / SAFFIRE)
                   </div>
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'baseline',
+                      flexWrap: 'wrap',
+                      gap: 8,
                       marginTop: 6,
                     }}
                   >
-                    <span className="mono" style={{ fontSize: 18, fontWeight: 800, color: '#fb923c' }}>
+                    <span className="mono" style={{ fontSize: 18, fontWeight: 800, color: 'var(--accent)' }}>
                       Est. Peak CO: {res.detection_suppression.estimated_peak_co_ppm.toFixed(1)} ppm
                     </span>
                     <span className="k mono" style={{ fontSize: 11 }}>
@@ -990,10 +950,10 @@ export function Simulator() {
                     </span>
                   </div>
                   <div style={{ marginTop: 8 }}>
-                    <div className="k" style={{ fontSize: 11, fontWeight: 600, color: '#f8fafc' }}>
+                    <div className="k" style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ink)' }}>
                       Toxic Pyrolysis Byproducts to Monitor:
                     </div>
-                    <ul style={{ margin: '4px 0 8px', paddingLeft: 18, fontSize: 12.5, color: '#cbd5e1' }}>
+                    <ul style={{ margin: '4px 0 8px', paddingLeft: 18, fontSize: 12.5, color: 'var(--ink)' }}>
                       {res.detection_suppression.secondary_toxic_byproducts.map((gas) => (
                         <li key={gas}>{gas}</li>
                       ))}
@@ -1004,33 +964,23 @@ export function Simulator() {
                     style={{
                       margin: 0,
                       paddingTop: 8,
-                      borderTop: '1px solid rgba(255,255,255,0.08)',
+                      borderTop: '1px solid var(--line)',
                       fontSize: 12,
                       lineHeight: 1.45,
-                      color: '#94a3b8',
                     }}
                   >
-                    🌕 {res.detection_suppression.lunar_dust_discrimination_note}
+                    {res.detection_suppression.lunar_dust_discrimination_note}
                   </p>
                 </div>
               </div>
 
               {/* 2. Extinguishant Selection Matrix (SLICE-001..008) */}
               <div style={{ marginBottom: 18 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: 8,
-                    marginBottom: 10,
-                  }}
-                >
+                <div className="row between" style={{ marginBottom: 10 }}>
                   <h4 style={{ margin: 0, fontSize: 15 }}>
-                    🧯 Spacecraft Fire Suppressant Comparison (SLICE-001..008 & ISS/Orion PFE)
+                    Spacecraft Fire Suppressant Comparison (SLICE-001..008 &amp; ISS/Orion PFE)
                   </h4>
-                  <span className="k mono" style={{ fontSize: 12, color: '#38bdf8' }}>
+                  <span className="k mono" style={{ fontSize: 12, color: 'var(--cobalt)' }}>
                     Primary: {res.detection_suppression.primary_extinguishant}
                   </span>
                 </div>
@@ -1044,14 +994,9 @@ export function Simulator() {
                   {res.detection_suppression.extinguishant_options.map((opt) => (
                     <div
                       key={opt.agent_name}
+                      className="nx-bay"
                       style={{
-                        padding: 12,
-                        borderRadius: 10,
-                        background: 'rgba(11, 16, 38, 0.78)',
-                        border:
-                          opt.suitability === 'OPTIMAL'
-                            ? '1px solid rgba(74, 222, 128, 0.45)'
-                            : '1px solid rgba(255, 255, 255, 0.09)',
+                        borderColor: opt.suitability === 'OPTIMAL' ? 'var(--ok)' : 'var(--line)',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
@@ -1060,10 +1005,17 @@ export function Simulator() {
                           style={{
                             color:
                               opt.suitability === 'OPTIMAL'
-                                ? '#4ade80'
+                                ? 'var(--ok)'
                                 : opt.suitability === 'RECOMMENDED'
-                                  ? '#38bdf8'
-                                  : '#fb923c',
+                                  ? 'var(--cobalt)'
+                                  : 'var(--accent)',
+                            borderColor:
+                              opt.suitability === 'OPTIMAL'
+                                ? 'var(--ok)'
+                                : opt.suitability === 'RECOMMENDED'
+                                  ? 'var(--cobalt)'
+                                  : 'var(--accent)',
+                            background: 'transparent',
                           }}
                         >
                           {opt.suitability}
@@ -1072,13 +1024,13 @@ export function Simulator() {
                           {opt.effectiveness_pct.toFixed(0)}% Eff.
                         </span>
                       </div>
-                      <div style={{ fontWeight: 700, fontSize: 13.5, marginTop: 6, color: '#f8fafc' }}>
+                      <div style={{ fontWeight: 700, fontSize: 13.5, marginTop: 6, color: 'var(--ink)' }}>
                         {opt.agent_name}
                       </div>
-                      <p className="k" style={{ fontSize: 12, marginTop: 6, lineHeight: 1.45, color: '#cbd5e1' }}>
+                      <p className="k" style={{ fontSize: 12, marginTop: 6, lineHeight: 1.45, color: 'var(--ink)' }}>
                         {opt.mechanism_and_tradeoff}
                       </p>
-                      <div className="k mono" style={{ fontSize: 11, marginTop: 6, color: '#94a3b8' }}>
+                      <div className="k mono" style={{ fontSize: 11, marginTop: 6 }}>
                         Citations: {opt.cited_experiments.join(', ')}
                       </div>
                     </div>
@@ -1087,19 +1039,11 @@ export function Simulator() {
               </div>
 
               {/* 3. Post-Fire Cleanup & Scrubbing Protocol (SAFFIRE VI) */}
-              <div
-                style={{
-                  padding: 14,
-                  borderRadius: 10,
-                  background: 'rgba(15, 23, 42, 0.65)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  marginBottom: 16,
-                }}
-              >
+              <div className="nx-bay" style={{ marginBottom: 16 }}>
                 <h4 style={{ margin: '0 0 8px', fontSize: 14.5 }}>
-                  ♻️ Post-Fire Cabin Scrubbing & ECLSS Recovery Protocol (SAFFIRE-VI S6-1 / S6-2)
+                  Post-Fire Cabin Scrubbing &amp; ECLSS Recovery Protocol (SAFFIRE-VI S6-1 / S6-2)
                 </h4>
-                <ul style={{ margin: 0, paddingLeft: 18, color: '#cbd5e1', fontSize: 12.5, lineHeight: 1.55 }}>
+                <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--ink)', fontSize: 12.5, lineHeight: 1.55 }}>
                   {res.detection_suppression.post_fire_cleanup_steps.map((step) => (
                     <li key={step} style={{ marginBottom: 4 }}>
                       {step}
@@ -1117,7 +1061,7 @@ export function Simulator() {
                         <th>Experiment ID</th>
                         <th>Family</th>
                         <th>Material / Aerosol Test</th>
-                        <th>CO (ppm)</th>
+                        <th className="num">CO (ppm)</th>
                         <th>Outcome</th>
                         <th>Detection / Suppression Insight</th>
                       </tr>
@@ -1126,11 +1070,13 @@ export function Simulator() {
                       {res.detection_suppression.evidence_experiments.map((ev) => (
                         <tr key={ev.experiment_id}>
                           <td className="mono">{ev.experiment_id}</td>
-                          <td>{ev.dataset_family}</td>
-                          <td>{ev.fuel_material}</td>
-                          <td className="mono">{ev.co_ppm ?? '—'}</td>
-                          <td>{ev.extinction_outcome}</td>
-                          <td style={{ fontSize: 12, color: '#cbd5e1' }}>{ev.key_insight}</td>
+                          <td style={{ whiteSpace: 'normal' }}>{ev.dataset_family}</td>
+                          <td style={{ whiteSpace: 'normal', maxWidth: 210 }}>{ev.fuel_material}</td>
+                          <td className="num">{ev.co_ppm ?? '—'}</td>
+                          <td style={{ whiteSpace: 'normal', maxWidth: 160 }}>{ev.extinction_outcome}</td>
+                          <td style={{ fontSize: 12, whiteSpace: 'normal', minWidth: 220, fontFamily: 'var(--f-ui)' }}>
+                            {ev.key_insight}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -1141,7 +1087,7 @@ export function Simulator() {
           )}
 
           <section className="nx-card" style={{ marginBottom: 22 }}>
-            <h3>🔬 5 Closest Historical NASA/JAXA Experiments in (O₂, Pressure, Airflow, Material) Space</h3>
+            <h3>5 Closest Historical NASA/JAXA Experiments in (O₂, Pressure, Airflow, Material) Space</h3>
             <div className="wrap" style={{ marginTop: 12 }}>
               <table>
                 <thead>
@@ -1149,12 +1095,12 @@ export function Simulator() {
                     <th>Experiment ID</th>
                     <th>Family</th>
                     <th>Fuel / Material</th>
-                    <th>O₂ (%)</th>
-                    <th>Pressure (kPa)</th>
-                    <th>Airflow (cm/s)</th>
-                    <th>Burn Rate (mm/s)</th>
+                    <th className="num">O₂ (%)</th>
+                    <th className="num">Pressure (kPa)</th>
+                    <th className="num">Airflow (cm/s)</th>
+                    <th className="num">Burn Rate (mm/s)</th>
                     <th>Outcome</th>
-                    <th>Distance</th>
+                    <th className="num">Distance</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1165,14 +1111,14 @@ export function Simulator() {
                           {ne.experiment_id}
                         </a>
                       </td>
-                      <td>{ne.dataset_family}</td>
-                      <td>{ne.fuel_material}</td>
-                      <td>{ne.oxygen_pct ?? '—'}</td>
-                      <td>{ne.pressure_kpa ?? '—'}</td>
-                      <td>{ne.airflow_velocity_cms ?? '—'}</td>
-                      <td>{ne.burning_rate_mms ?? '—'}</td>
-                      <td>{ne.extinction_outcome}</td>
-                      <td>{ne.distance.toFixed(3)}</td>
+                      <td style={{ whiteSpace: 'normal', maxWidth: 130 }}>{ne.dataset_family}</td>
+                      <td style={{ whiteSpace: 'normal', maxWidth: 190 }}>{ne.fuel_material}</td>
+                      <td className="num">{ne.oxygen_pct ?? '—'}</td>
+                      <td className="num">{ne.pressure_kpa ?? '—'}</td>
+                      <td className="num">{ne.airflow_velocity_cms ?? '—'}</td>
+                      <td className="num">{ne.burning_rate_mms ?? '—'}</td>
+                      <td style={{ whiteSpace: 'normal', maxWidth: 150 }}>{ne.extinction_outcome}</td>
+                      <td className="num">{ne.distance.toFixed(3)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1182,111 +1128,91 @@ export function Simulator() {
 
           <section className="nx-card">
             <div
+              className="row between"
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
                 gap: 12,
                 marginBottom: dossier ? 16 : 0,
               }}
             >
               <div>
-                <p className="nx-eyebrow" style={{ margin: 0 }}>
-                  NASA-STD-6001 & Microgravity Certification Deliverable
-                </p>
-                <h3 style={{ margin: '4px 0 0', fontSize: 19 }}>
-                  📜 Exportable Mission Fire-Safety Dossier (PDF Certificate & Markdown Report)
+                <h3 style={{ margin: 0, fontSize: 18, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <IconDocument size={16} />
+                  <span>Exportable Mission Fire-Safety Dossier (PDF Certificate &amp; Markdown Report)</span>
                 </h3>
-                <p className="k" style={{ margin: '4px 0 0' }}>
-                  Compile all coupled physics diagnostics, 90% ensemble prediction intervals, 2D MOC curve, SAME/SLICE
-                  detection &amp; suppression specs, and cited NASA experiment IDs into an auditable engineering dossier.
+                <p className="k" style={{ margin: '6px 0 0' }}>
+                  NASA-STD-6001 deliverable: compiles coupled physics diagnostics, 90% ensemble intervals, 2D MOC curve,
+                  SAME/SLICE specs, and cited experiment IDs.
                 </p>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <div className="nx-actions">
                 <button
                   type="button"
                   className="nx-btn"
                   disabled={dossierLoading}
                   onClick={() => void handlePrintPdfDossier()}
-                  style={{ cursor: 'pointer', padding: '9px 16px', fontSize: 13 }}
                 >
-                  🖨️ Export / Print PDF Certificate
+                  <IconPrinter size={15} />
+                  <span>Export / Print PDF Certificate</span>
                 </button>
                 <button
                   type="button"
                   className="nx-btn ghost"
                   disabled={dossierLoading}
                   onClick={() => void handleDownloadMarkdown()}
-                  style={{ cursor: 'pointer', padding: '9px 16px', fontSize: 13 }}
                 >
-                  📥 Download Markdown (.md)
+                  <IconDownload size={15} />
+                  <span>Download Markdown (.md)</span>
                 </button>
                 <button
                   type="button"
                   className="nx-btn ghost"
                   disabled={dossierLoading}
                   onClick={() => void fetchDossier()}
-                  style={{ cursor: 'pointer', padding: '9px 16px', fontSize: 13 }}
                 >
-                  {dossierLoading ? 'Compiling…' : '👁️ Preview Dossier'}
+                  <IconEye size={15} />
+                  <span>{dossierLoading ? 'Compiling…' : 'Preview Dossier'}</span>
                 </button>
               </div>
             </div>
 
             {dossier && (
-              <div
-                style={{
-                  padding: 16,
-                  borderRadius: 12,
-                  background: 'rgba(11, 16, 38, 0.85)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: 8,
-                    marginBottom: 10,
-                  }}
-                >
+              <div className="nx-bay">
+                <div className="row between" style={{ marginBottom: 10 }}>
                   <div>
-                    <span className="tag mono" style={{ color: '#38bdf8', marginRight: 8 }}>
+                    <span className="tag d mono" style={{ marginRight: 8 }}>
                       {dossier.dossier_id}
                     </span>
                     <span
                       className="tag mono"
                       style={{
                         color: dossier.certification_status.startsWith('PASS')
-                          ? '#4ade80'
+                          ? 'var(--ok)'
                           : dossier.certification_status.startsWith('CONDITIONAL')
-                            ? '#fbbf24'
-                            : '#f87171',
+                            ? 'var(--st-warn)'
+                            : 'var(--st-err)',
+                        borderColor: dossier.certification_status.startsWith('PASS')
+                          ? 'var(--ok)'
+                          : dossier.certification_status.startsWith('CONDITIONAL')
+                            ? 'var(--st-warn)'
+                            : 'var(--st-err)',
+                        background: 'transparent',
                       }}
                     >
                       {dossier.certification_status}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    className="sug"
-                    onClick={() => void handleCopyMarkdown()}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    {copiedMd ? '✓ Copied Markdown' : '📋 Copy Markdown to Clipboard'}
+                  <button type="button" className="ib" onClick={() => void handleCopyMarkdown()}>
+                    {copiedMd ? 'Copied Markdown' : 'Copy Markdown to Clipboard'}
                   </button>
                 </div>
                 <pre
                   style={{
                     margin: 0,
                     padding: 14,
-                    borderRadius: 8,
-                    background: 'rgba(2, 6, 23, 0.9)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    color: '#e2e8f0',
+                    borderRadius: 2,
+                    background: 'var(--bg)',
+                    border: '1px solid var(--line)',
+                    color: 'var(--ink)',
                     fontSize: 12,
                     lineHeight: 1.5,
                     maxHeight: 380,

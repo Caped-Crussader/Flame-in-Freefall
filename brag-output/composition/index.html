@@ -1,0 +1,213 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Ground Paper","default":"#F2EFE9"},
+    {"id":"color-ink","type":"color","label":"Graphite Ink","default":"#141518"},
+    {"id":"color-accent","type":"color","label":"Vermilion Ink","default":"#B52D0E"},
+    {"id":"color-cobalt","type":"color","label":"Telemetry Cobalt","default":"#1B4D9B"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Archivo"},
+    {"id":"font-mono","type":"string","label":"Mono font","default":"IBM Plex Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>IGNIS · Flame in Freefall — Launch Video</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        font-style: normal;
+        font-weight: 600 800;
+        src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400 700;
+        src: url("assets/fonts/inter-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 600;
+        src: url("assets/fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+      }
+      :root {
+        --color-ground: #F2EFE9;
+        --color-ink: #141518;
+        --color-accent: #B52D0E;
+        --color-cobalt: #1B4D9B;
+        --font-display: "Archivo", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #F2EFE9;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: #F2EFE9;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="scene-1"
+        class="scene-host clip"
+        data-composition-id="scene-1"
+        data-composition-src="compositions/scene-1.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="0"
+        data-duration="3.35"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-2"
+        class="scene-host clip"
+        data-composition-id="scene-2"
+        data-composition-src="compositions/scene-2.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="3.35"
+        data-duration="6.65"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-3"
+        class="scene-host clip"
+        data-composition-id="scene-3"
+        data-composition-src="compositions/scene-3.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="10"
+        data-duration="6.6"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="scene-4"
+        class="scene-host clip"
+        data-composition-id="scene-4"
+        data-composition-src="compositions/scene-4.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="16.6"
+        data-duration="7.4"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Kokoro af_heart Voiceover (21.23s starting at 0.20s) -->
+      <audio
+        id="vo"
+        data-start="0.2"
+        data-duration="21.25"
+        data-track-index="3"
+        data-volume="1"
+        src="assets/voiceover.wav"
+      ></audio>
+
+      <!-- Music Bed (happy-beats-business-moves-vol-12, 109.96 BPM), ducked to 0.13 under speech -->
+      <audio
+        id="bg-music"
+        data-timeline-role="music"
+        data-start="0"
+        data-duration="24"
+        data-track-index="10"
+        data-volume="1"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.24},{&quot;t&quot;:0.2,&quot;v&quot;:0.13},{&quot;t&quot;:21.2,&quot;v&quot;:0.13},{&quot;t&quot;:21.9,&quot;v&quot;:0.22},{&quot;t&quot;:22.6,&quot;v&quot;:0.2},{&quot;t&quot;:24,&quot;v&quot;:0}]}]}"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Sparse Motion-Matched SFX (Track 11, strictly non-overlapping with explicit durations) -->
+      <audio
+        id="sfx-1"
+        data-start="0.15"
+        data-duration="0.18"
+        data-track-index="11"
+        data-volume="0.52"
+        src="assets/sfx/impact/impactSoft_medium_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-2"
+        data-start="8.68"
+        data-duration="0.11"
+        data-track-index="11"
+        data-volume="0.55"
+        src="assets/sfx/interface/drop_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-3"
+        data-start="11.0"
+        data-duration="0.02"
+        data-track-index="11"
+        data-volume="0.62"
+        src="assets/sfx/interface/click_003.ogg"
+      ></audio>
+      <audio
+        id="sfx-4"
+        data-start="13.45"
+        data-duration="0.11"
+        data-track-index="11"
+        data-volume="0.55"
+        src="assets/sfx/interface/drop_001.ogg"
+      ></audio>
+      <audio
+        id="sfx-5"
+        data-start="17.25"
+        data-duration="0.02"
+        data-track-index="11"
+        data-volume="0.55"
+        src="assets/sfx/interface/click_003.ogg"
+      ></audio>
+      <audio
+        id="sfx-6"
+        data-start="19.6"
+        data-duration="1.48"
+        data-track-index="11"
+        data-volume="0.45"
+        src="assets/sfx/impact/impactBell_heavy_000.ogg"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
