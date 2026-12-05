@@ -7,7 +7,7 @@ Video Demo (play at 0.7x speed): https://www.youtube.com/watch?v=Ej8UTyzgnrQ
 
 Live Demo (minimal): https://flame-in-freefall-jim1.onrender.com
 
-<img width="2181" height="1347" alt="Screenshot From 2026-11-14 21-06-21" src="https://github.com/user-attachments/assets/10ed6bf8-9922-4ab1-bbb4-85ed24005a3d" />
+<img width="2180" height="1351" alt="image" src="https://github.com/user-attachments/assets/b355cfdd-cae8-4a88-8843-751567b4810c" />
 
 
 An interactive **React 19 + TypeScript + Vite** decision-support application (with a companion **Streamlit** dashboard) and **grounded Multi-Document + Tabular Hybrid RAG + Physics-Informed ML engine** that unifies decades of NASA and JAXA microgravity combustion experiments (**892 experiments × 44 columns** across **30 dataset families** and **35 investigations**, plus **31 official NASA PSI Investigation Dossiers & NTRS Technical Reports**) to deliver deterministic, citation-verified fire-safety insights and exportable mission certification dossiers for ISS, Artemis lunar habitats, and Mars transit missions.
